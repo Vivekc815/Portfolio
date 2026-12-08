@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { Github, Linkedin, FileText, User, Briefcase, Code2, Mail } from "lucide-react";
+import { Github, Linkedin, FileText, User, Briefcase, Code2, Mail, FlaskConical } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 // Remove Particles import and usage
@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 const navButtons = [
   { label: "Me", icon: User, href: "#me" },
   { label: "Resume", icon: FileText, href: "#resume" },
+  { label: "Research", icon: FlaskConical, href: "#research" },
   { label: "Projects", icon: Briefcase, href: "#projects" },
   { label: "Skills", icon: Code2, href: "#skills" },
   { label: "Contact", icon: Mail, href: "#contact" },
@@ -118,6 +119,8 @@ export default function Home() {
       query = 'Tell me about yourself';
     } else if (context === 'resume') {
       query = 'Tell me about your experience';
+    } else if (context === 'research') {
+      query = 'Tell me about your independent study';
     } else if (context === 'projects') {
       query = 'What projects have you worked on?';
     }
@@ -172,6 +175,13 @@ export default function Home() {
           <p className="text-base sm:text-xl md:text-2xl font-bold text-emerald-700 text-center max-w-xs sm:max-w-md font-[var(--font-montserrat)] mt-2">
             Computer Science student at University of Florida
           </p>
+          <button
+            onClick={() => handleNavClick('#research')}
+            className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-emerald-300 shadow hover:shadow-md hover:bg-emerald-50 transition-all text-xs sm:text-sm font-semibold text-emerald-800"
+          >
+            <FlaskConical className="w-4 h-4 text-emerald-600" />
+            Independent Study · SCAN Lab, UF
+          </button>
         </motion.div>
         <motion.div 
           initial={{ opacity: 0, y: 10 }} 

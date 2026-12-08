@@ -1,5 +1,55 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+// Independent Study (Fall 2026) — shown on its own and inside resume/projects/experience answers
+const INDEPENDENT_STUDY_CARD = `
+  <div class="rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-400 shadow p-4 flex flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="font-semibold text-lg">🔬 Independent Study</span>
+      <span class="bg-emerald-600 text-white rounded-full px-3 py-0.5 text-xs font-semibold">SCAN Lab · University of Florida</span>
+      <span class="bg-white text-emerald-700 border border-emerald-300 rounded-full px-3 py-0.5 text-xs font-semibold">Fall 2026</span>
+    </div>
+    <p class="text-sm text-gray-600">Advised by Dr. Kang. Research support across vision-language AI, eye-tracking, and lab training tools.</p>
+    <div class="text-gray-700 space-y-3">
+      <div>
+        <p><strong>1. Human-in-the-Loop Data Annotation for VLM/VLA Research</strong></p>
+        <p class="text-sm text-gray-600 ml-4">Annotated data for the lab's vision-language model (VLM) and vision-language-action (VLA) research, working with the agentic AI sub-team</p>
+      </div>
+      <div>
+        <p><strong>2. Tobii Pro Eye-Tracking</strong> <span class="text-xs text-gray-500">(Oct 2026)</span></p>
+        <p class="text-sm text-gray-600 ml-4">Learned and completed the full Tobii Pro Lab recording and analysis workflow</p>
+        <p class="text-sm text-gray-600 ml-4">Proposed running SAM 3 and VLMs on eye-tracking recordings to identify what a person is looking at</p>
+      </div>
+      <div>
+        <p><strong>3. Computer Vision Model Exploration</strong> <span class="text-xs text-gray-500">(Oct 2026)</span></p>
+        <p class="text-sm text-gray-600 ml-4">Explored detection and segmentation models, starting with Meta's SAM 3, alongside the eye-tracking work</p>
+      </div>
+      <div>
+        <p><strong>4. Sigray X-ray Machine Training Website</strong> <span class="text-xs text-gray-500">(Oct–Dec 2026)</span></p>
+        <p class="text-sm text-gray-600 ml-4">Designed an interactive training video and website in Figma with four modules: Machine Tour, X-ray Capabilities (CT vs CL), Software &amp; Automation, and Imaging Setup</p>
+        <p class="text-sm text-gray-600 ml-4">Iterated on the prototype with faculty feedback; approved to be built as a static site for internal lab training</p>
+        <p class="text-sm text-gray-600 ml-4">Produced demo videos for the video portion of the training</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-semibold">VLM / VLA</span>
+      <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-semibold">SAM 3</span>
+      <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-semibold">Tobii Pro Lab</span>
+      <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-semibold">Data Annotation</span>
+      <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-semibold">Figma</span>
+      <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-semibold">Instructional Design</span>
+    </div>
+  </div>
+`;
+
+const GREETING = "Hi! I'm Vivek's chatbot. Ask about my Independent Study at UF's SCAN Lab, or about my skills, projects, experience, or contact information.";
+
+const HELP_TEXT = "I can help you learn about Vivek! Here are some things you can ask me about:\n\n• Independent Study at UF's SCAN Lab\n• Skills and technologies\n• Projects and portfolio\n• Work experience and resume\n• Contact information\n• Personal background\n\nJust ask me anything!";
+
+// Clearly about Vivek's independent study, from any chat
+const INDEPENDENT_STUDY_REGEX = /(independent study|scan lab|sigray|\b(your|vivek'?s|his) (research|lab|annotation|eye[- ]?tracking|tobii|x-?ray))/i;
+// Follow-ups that count as being about the independent study only inside the Research chat
+const RESEARCH_FOLLOWUP_REGEX = /(research|tobii|eye[- ]?track|x-?ray|annotation|\bsam ?3\b|\bvlms?\b|\bvla\b|figma|training (site|website|video)|lab|study|tell me more|more details)/i;
+
 // Function to check if message is personal/about Vivek
 function isPersonalQuestion(message: string): boolean {
   const personalKeywords = [
@@ -52,7 +102,7 @@ async function callOpenAI(message: string): Promise<string> {
         'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`,
       },
       body: JSON.stringify({
-        model: 'gpt-3.5-turbo',
+        model: process.env.OPENAI_MODEL || 'gpt-4.1-mini',
         messages: [
           {
             role: 'system',
@@ -97,6 +147,20 @@ export async function POST(request: NextRequest) {
     let image = null;
 
     console.log('API received:', { message, context, lowerMessage });
+
+    // Plain greetings ("hi", "hey", "hello there!") get Vivek's greeting instead of going to OpenAI
+    if (/^\s*(hi+|hey+|hello+|hiya|yo|hola|howdy|good (morning|afternoon|evening))( there)?\s*[!.?]*\s*$/i.test(lowerMessage)) {
+      return NextResponse.json({ message: GREETING, source: 'custom', image });
+    }
+
+    if (/^\s*(help|what can you do)\s*[!.?]*\s*$/i.test(lowerMessage)) {
+      return NextResponse.json({ message: HELP_TEXT, source: 'custom', image });
+    }
+
+    // Independent Study card: answer directly for research / independent study questions
+    if (INDEPENDENT_STUDY_REGEX.test(lowerMessage) || (context === 'research' && RESEARCH_FOLLOWUP_REGEX.test(lowerMessage))) {
+      return NextResponse.json({ message: INDEPENDENT_STUDY_CARD, source: 'custom', image });
+    }
 
     // Check if this is a personal question about Vivek
     if (isPersonalQuestion(message)) {
@@ -181,6 +245,7 @@ export async function POST(request: NextRequest) {
                   <div class="text-gray-700 flex-1">
                     <p><strong>Education:</strong> B.Tech in Electronics and Communication Engineering from Model Engineering College and MS in CS student at University of Florida, Expected 2027</p>
                     <p><strong>Current Role:</strong> MS in CS Student at University of Florida</p>
+                    <p><strong>Independent Study:</strong> SCAN Lab, University of Florida (Fall 2026)</p>
                     <p><strong>Previous Experience:</strong> Software Engineer at Bosch (3 years)</p>
                     <p><strong>Additional Experience:</strong> Years of hands-on work in personal projects and competitive coding</p>
                     <div class="mt-3 space-y-2">
@@ -201,6 +266,7 @@ export async function POST(request: NextRequest) {
                   </div>
                 </div>
               </div>
+              <div class="mt-3">${INDEPENDENT_STUDY_CARD}</div>
             `;
           } else {
             response = "I can help you with my resume and experience! Ask me about my education, work experience, or view my resume.";
@@ -210,9 +276,10 @@ export async function POST(request: NextRequest) {
         case 'projects':
           if (lowerMessage.includes('project') || lowerMessage.includes('work') || lowerMessage.includes('portfolio') || lowerMessage.includes('app')) {
             response = `
+              <div class="mb-3">${INDEPENDENT_STUDY_CARD}</div>
               <div class="rounded-xl bg-white/80 shadow p-4 flex flex-col gap-2">
                 <div class="font-semibold text-lg flex items-center gap-2">
-                  🚀 Projects
+                  🚀 Personal Projects
                 </div>
                 <div class="text-gray-700 space-y-3">
                   <div>
@@ -292,7 +359,7 @@ export async function POST(request: NextRequest) {
                     <p>Hi! I'm Vivek, a passionate Computer Science student and developer from Kerala, India.</p>
                     <p><strong>Education:</strong> B.Tech in Electronics and Communication Engineering and MS in CS student at University of Florida, Expected 2027</p>
                     <p><strong>Interests:</strong> Web Development, AI/ML, Open Source, Problem Solving</p>
-                    <p><strong>Currently:</strong> Building innovative projects and learning new technologies</p>
+                    <p><strong>Currently:</strong> Independent Study at UF's SCAN Lab (vision-language AI, eye-tracking, lab training tools) and building side projects</p>
                     <p><strong>Experience:</strong> Software Engineer with 3 years of experience at Bosch, complemented by years of consistent hands-on work in personal projects and competitive coding.</p>
                     <p><strong>Goal:</strong> To create impactful software solutions and contribute to the tech community</p>
                     <p><strong>Languages:</strong> English, Malayalam, Hindi</p>
@@ -308,10 +375,10 @@ export async function POST(request: NextRequest) {
 
         default:
           // General personal responses
-          if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
-            response = "Hello! I'm Vivek's AI assistant. How can I help you today? You can ask me about my skills, projects, experience, or contact information.";
+          if (/\b(hello|hi|hey)\b/.test(lowerMessage)) {
+            response = GREETING;
           } else if (lowerMessage.includes('help') || lowerMessage.includes('what can you do')) {
-            response = "I can help you learn about Vivek! Here are some things you can ask me about:\n\n• Skills and technologies\n• Projects and portfolio\n• Work experience and resume\n• Contact information\n• Personal background\n\nJust ask me anything!";
+            response = HELP_TEXT;
           } else if (lowerMessage.includes('internship') || lowerMessage.includes('job') || lowerMessage.includes('opportunity')) {
             response = `
               <div class="rounded-xl bg-white/80 shadow p-4 flex flex-col gap-2">
@@ -354,7 +421,7 @@ export async function POST(request: NextRequest) {
                     <p>Hi! I'm Vivek, a passionate Computer Science student and developer from Kerala, India.</p>
                     <p><strong>Education:</strong> B.Tech in Electronics and Communication Engineering and MS in CS student at University of Florida, Expected 2027</p>
                     <p><strong>Interests:</strong> Web Development, AI/ML, Open Source, Problem Solving</p>
-                    <p><strong>Currently:</strong> Building innovative projects and learning new technologies</p>
+                    <p><strong>Currently:</strong> Independent Study at UF's SCAN Lab (vision-language AI, eye-tracking, lab training tools) and building side projects</p>
                     <p><strong>Experience:</strong> Software Engineer with 3 years of experience at Bosch, complemented by years of consistent hands-on work in personal projects and competitive coding.</p>
                     <p><strong>Goal:</strong> To create impactful software solutions and contribute to the tech community</p>
                     <p><strong>Languages:</strong> English, Malayalam, Hindi</p>
@@ -391,6 +458,7 @@ export async function POST(request: NextRequest) {
                   <img src="/vivek.jpg" alt="Vivek's Photo" class="w-24 h-24 rounded-full object-cover border-2 border-green-400 shadow-md" />
                   <div class="text-gray-700 flex-1">
                     <p><strong>Current Role:</strong> MS in CS Student at University of Florida</p>
+                    <p><strong>Independent Study:</strong> SCAN Lab, University of Florida (Fall 2026)</p>
                     <p><strong>Previous Experience:</strong> Software Engineer at Bosch (3 years)</p>
                     <p><strong>Additional Experience:</strong> Years of hands-on work in personal projects and competitive coding</p>
                     <p><strong>Specialties:</strong> Web Development, React, Node.js, Python, AI/ML</p>
@@ -398,6 +466,7 @@ export async function POST(request: NextRequest) {
                   </div>
                 </div>
               </div>
+              <div class="mt-3">${INDEPENDENT_STUDY_CARD}</div>
             `;
           } else {
             response = "I'm here to help you learn about Vivek! You can ask me about his skills, projects, experience, contact information, or anything else. What would you like to know?";

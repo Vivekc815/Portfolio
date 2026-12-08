@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, ArrowLeft, Bot, User, FileText, Briefcase, Code2, Mail, User as UserIcon } from "lucide-react";
+import { Send, ArrowLeft, Bot, User, FileText, Briefcase, Code2, Mail, FlaskConical, User as UserIcon } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 import Image from "next/image";
@@ -19,7 +19,7 @@ interface Message {
 }
 
 interface ChatContext {
-  type: "general" | "me" | "resume" | "projects" | "skills" | "contact";
+  type: "general" | "me" | "resume" | "research" | "projects" | "skills" | "contact";
   title: string;
   description: string;
   icon: any;
@@ -43,6 +43,12 @@ const chatContexts: Record<string, ChatContext> = {
     title: "Resume & Experience",
     description: "Ask about Vivek's work experience and qualifications",
     icon: FileText,
+  },
+  research: {
+    type: "research",
+    title: "Independent Study",
+    description: "Vivek's Independent Study at UF's SCAN Lab",
+    icon: FlaskConical,
   },
   projects: {
     type: "projects",
@@ -123,7 +129,7 @@ function ChatbotContent() {
     // Add welcome message
     const welcomeMessage: Message = {
       id: "welcome",
-      text: `Hello! I'm Vivek's AI assistant. ${chatContext.description}`,
+      text: `Hi! I'm Vivek's chatbot. ${chatContext.description}`,
       sender: "bot",
       timestamp: new Date(),
       context: context,
@@ -219,6 +225,25 @@ function ChatbotContent() {
     handleSendMessage(inputMessage);
   };
 
+  // Greeting bubbles (welcome + "hi"/"hey" replies) get a clickable Independent Study suggestion
+  const isGreeting = (message: Message) =>
+    message.sender === "bot" &&
+    (message.id === "welcome" || (message.message || message.text || "").includes("I'm Vivek's chatbot"));
+
+  const renderSuggestion = (message: Message) => {
+    if (!isGreeting(message) || isTyping) return null;
+    return (
+      <button
+        type="button"
+        onClick={() => handleSendMessage("Tell me about your independent study")}
+        className="mt-2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-emerald-300 shadow-sm hover:bg-emerald-50 hover:shadow transition-all text-xs sm:text-sm font-semibold text-emerald-800"
+      >
+        <FlaskConical className="w-4 h-4 text-emerald-600" />
+        Ask about my Independent Study
+      </button>
+    );
+  };
+
   const renderMessageContent = (message: Message) => {
     console.log('Rendering message:', message);
     
@@ -302,6 +327,7 @@ function ChatbotContent() {
                       <Image src="/vivek.jpg" alt="Vivek's Avatar" width={32} height={32} className="rounded-full border-2 border-green-400 shadow-md mt-1 w-8 h-8 sm:w-10 sm:h-10" />
                       <div className={`max-w-[90vw] sm:max-w-[80%] rounded-2xl px-2 sm:px-4 py-2 sm:py-3 bg-gray-100 text-gray-800`}>
                         {renderMessageContent(message)}
+                        {renderSuggestion(message)}
                         {message.image && (
                           <img
                             src={message.image}
@@ -326,6 +352,7 @@ function ChatbotContent() {
                       }`}
                     >
                       {renderMessageContent(message)}
+                      {renderSuggestion(message)}
                       {message.image && (
                         <img
                           src={message.image}
