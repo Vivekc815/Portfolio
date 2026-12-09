@@ -6,9 +6,9 @@ const INDEPENDENT_STUDY_CARD = `
     <div class="flex flex-wrap items-center gap-2">
       <span class="font-semibold text-lg">🔬 Independent Study</span>
       <span class="bg-emerald-600 text-white rounded-full px-3 py-0.5 text-xs font-semibold">with Dr. Kang</span>
-      <span class="bg-white text-emerald-700 border border-emerald-300 rounded-full px-3 py-0.5 text-xs font-semibold">Fall 2026 · SCAN Lab, UF</span>
+      <span class="bg-white text-emerald-700 border border-emerald-300 rounded-full px-3 py-0.5 text-xs font-semibold">Fall 2026 · University of Florida</span>
     </div>
-    <p class="text-sm text-gray-600">Independent Study with Dr. Kang at the University of Florida, carried out in the SCAN Lab. Five pieces of work:</p>
+    <p class="text-sm text-gray-600">Independent Study with Dr. Kang at the University of Florida. Four pieces of work:</p>
     <div class="text-gray-700 space-y-3">
       <div>
         <p><strong>1. Human-in-the-Loop Training Dataset Pipeline</strong> <span class="text-xs text-gray-500">(Aug–Sep 2026)</span></p>
@@ -27,15 +27,8 @@ const INDEPENDENT_STUDY_CARD = `
         <p class="text-sm text-gray-600 ml-4">Explored detection and segmentation models, starting with Meta's SAM 3, alongside the eye-tracking work</p>
       </div>
       <div>
-        <p><strong>4. Sigray X-ray Machine Training Website</strong> <span class="text-xs text-gray-500">(Oct–Dec 2026)</span></p>
-        <p class="text-sm text-gray-600 ml-4">Designed an interactive training video and website in Figma with four modules: Machine Tour, X-ray Capabilities (CT vs CL), Software &amp; Automation, and Imaging Setup</p>
-        <p class="text-sm text-gray-600 ml-4">Iterated on the prototype with faculty feedback; approved to be built as a static site for internal lab training</p>
-        <p class="text-sm text-gray-600 ml-4">Produced demo videos for the video portion of the training</p>
-      </div>
-      <div>
-        <p><strong>5. Lab Data-Collection Support</strong> <span class="text-xs text-gray-500">(Nov 2026)</span></p>
+        <p><strong>4. Lab Data-Collection Support</strong> <span class="text-xs text-gray-500">(Nov 2026)</span></p>
         <p class="text-sm text-gray-600 ml-4">Learned the lab's recording setup for humanoid-robot datasets (Tobii glasses, microphone, DSLR, GoPro) and trained other students to run sessions on their own</p>
-        <p class="text-sm text-gray-600 ml-4">Helped run and organize the Sigray X-ray machine training recordings</p>
       </div>
     </div>
     <div class="flex flex-wrap gap-2">
@@ -45,8 +38,7 @@ const INDEPENDENT_STUDY_CARD = `
       <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-semibold">SAM 3</span>
       <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-semibold">Tobii Pro Lab</span>
       <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-semibold">Human-in-the-Loop</span>
-      <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-semibold">Figma</span>
-      <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-semibold">Instructional Design</span>
+      <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-xs font-semibold">Eye-Tracking Analysis</span>
     </div>
   </div>
 `;
@@ -65,6 +57,26 @@ const RESEARCH_CARD = `
         <p class="text-xs text-emerald-700 ml-4 font-semibold">C++ · ZMQ · Unix Sockets · Real-Hardware Lab</p>
         <p class="text-sm text-gray-600 ml-4">Built and fully tested Module 3 (Local Storage) in C++: ZMQ session control, dual-trigger fsync durability, and 1Hz telemetry</p>
         <p class="text-sm text-gray-600 ml-4">Merged Module 1's integration branch and tested it on real lab hardware, debugging a Unix-socket permissions issue</p>
+      </div>
+    </div>
+  </div>
+`;
+
+// Paid Graduate Research Assistant role in the SCAN Lab (separate from the independent study)
+const GRA_CARD = `
+  <div class="rounded-xl bg-white/80 border-2 border-sky-300 shadow p-4 flex flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="font-semibold text-lg">💼 Graduate Research Assistant</span>
+      <span class="bg-sky-600 text-white rounded-full px-3 py-0.5 text-xs font-semibold">SCAN Lab · University of Florida</span>
+      <span class="bg-white text-sky-700 border border-sky-300 rounded-full px-3 py-0.5 text-xs font-semibold">Fall 2026</span>
+    </div>
+    <div class="text-gray-700 space-y-3">
+      <div>
+        <p><strong>Sigray X-ray Machine Training Website &amp; Videos</strong> <span class="text-xs text-gray-500">(Oct–Dec 2026)</span></p>
+        <p class="text-xs text-sky-700 ml-4 font-semibold">Figma · Instructional Design · Video Production</p>
+        <p class="text-sm text-gray-600 ml-4">Designed an interactive training website and video in Figma with four modules: Machine Tour, X-ray Capabilities (CT vs CL), Software &amp; Automation, and Imaging Setup</p>
+        <p class="text-sm text-gray-600 ml-4">Iterated on the prototype with faculty feedback; approved to be built as a static site for internal lab training</p>
+        <p class="text-sm text-gray-600 ml-4">Helped run and organize the Sigray training recording sessions, and produced demo videos for the video portion of the training</p>
       </div>
     </div>
   </div>
@@ -110,7 +122,7 @@ const GREETING = "Hi! I'm Vivek's chatbot. Ask about my Independent Study with D
 const HELP_TEXT = "I can help you learn about Vivek! Here are some things you can ask me about:\n\n• Independent Study with Dr. Kang\n• Skills and technologies\n• Projects and portfolio\n• Work experience and resume\n• Contact information\n• Personal background\n\nJust ask me anything!";
 
 // Clearly about Vivek's independent study, from any chat
-const INDEPENDENT_STUDY_REGEX = /(independent study|scan lab|sigray|physical ai project|aiiri|research assistant|research experience|volunteer|\b(your|vivek'?s|his) (research|lab|annotation|eye[- ]?tracking|tobii|x-?ray))/i;
+const INDEPENDENT_STUDY_REGEX = /(independent study|scan lab|sigray|physical ai project|aiiri|research assistant|\bgra\b|research experience|volunteer|\b(your|vivek'?s|his) (research|lab|annotation|eye[- ]?tracking|tobii|x-?ray))/i;
 // Follow-ups that count as being about the independent study only inside the Research chat
 const RESEARCH_FOLLOWUP_REGEX = /(research|tobii|eye[- ]?track|x-?ray|annotation|\bsam ?3\b|\bvlms?\b|\bvla\b|figma|training (site|website|video)|lab|study|tell me more|more details|physical ai|robotics|zmq|whisper|asr|audio)/i;
 
@@ -160,17 +172,18 @@ function isPersonalQuestion(message: string): boolean {
 const VIVEK_PROFILE = `
 Name: Vivek Chenganassery. From Kerala, India; now in Gainesville, Florida. Speaks English, Malayalam, Hindi. National-level badminton player.
 Availability: open to Summer 2027 internships and full-time roles starting after graduating in May 2027.
-CURRENT STATUS (Fall 2026): full-time MS in Computer Science student at the University of Florida, graduating May 2027. Currently doing an Independent Study with Dr. Kang, carried out in the SCAN Lab. Not currently employed; the Bosch job ended in May 2025.
+CURRENT STATUS (Fall 2026): full-time MS in Computer Science student at the University of Florida, graduating May 2027. Currently (1) working as a Graduate Research Assistant in the SCAN Lab (a job; hired by Dr. Kang), and (2) doing an Independent Study with Dr. Kang for course credit. These are two separate things. The Bosch job ended in May 2025.
 Contact: email vivekc.mec@gmail.com, GitHub github.com/Vivekc815, LinkedIn linkedin.com/in/vivek-c-465473185.
 Education: MS in Computer Science, University of Florida (Aug 2025 - May 2027); coursework: Machine Learning, Data Engineering, Advanced Data Structures, Data Science, Distributed Systems, Software Engineering. B.Tech in Electronics and Communication Engineering, Government Model Engineering College (APJ Abdul Kalam Kerala Technological University), 2018 - 2022.
 PAST work (ended May 2025): Software Developer at Bosch, Coimbatore, India (Aug 2022 - May 2025): FastAPI microservice resolving conflicts across concurrent multi-version configurations (80% less manual merge work); DAG-based execution scheduler in C++ for 30+ concurrent modules using topological sorting (scheduling failures reduced to 0%); LLM-driven triage agent for CI failure clusters using function calling to create tickets (20% faster escalation); modernized legacy C++ via model-based code generation with more unit tests and peer code reviews (25% less deployment effort); production engineering and incident response for cloud-hosted VW integrations with root-cause analysis (99.9% uptime, 25% fewer recurring outages).
-Independent Study with Dr. Kang (Fall 2026, University of Florida, carried out in the SCAN Lab). It is five separate pieces of work, not a single focus: (1) a human-in-the-loop training dataset pipeline for the lab's VLM/VLA research (Aug-Sep 2026): turns multi-device audio of hands-on training sessions into a structured time-segmented dataset using Whisper large-v3 transcription, speaker diarization, cross-correlation sync, speaker matching, role assignment and LLM-based verification; benchmarked 4 speech-to-text models (Whisper large-v3 WER 0.112, faster-whisper 0.205, Vosk 0.269, Wav2Vec2 0.481); low-confidence segments go to human review; 100% agreement with a manually created reference dataset; (2) learned the full Tobii Pro Lab eye-tracking workflow and proposed running SAM 3 and VLMs on recordings to identify what a person is looking at; (3) explored detection and segmentation models starting with Meta SAM 3; (4) designed a Figma prototype for an interactive training video and website for the lab's Sigray X-ray machine (modules: Machine Tour, X-ray Capabilities CT vs CL, Software & Automation, Imaging Setup), approved to be built as a static site, and produced demo videos; (5) lab data-collection support: learned the humanoid-robot dataset recording setup (Tobii glasses, microphone, DSLR, GoPro), trained other students to use it, and helped run and organize the Sigray training recordings.
-Volunteer research at the AIIRI Lab, University of Florida (separate from the independent study; NOT in the SCAN Lab): Physical AI Project (Robotics) - built and tested Module 3 (Local Storage) in C++ with ZMQ session control, dual-trigger fsync durability and 1Hz telemetry; merged Module 1's integration branch and tested on real lab hardware, debugging a Unix-socket permissions issue.
+Independent Study with Dr. Kang (Fall 2026, University of Florida, for course credit; NOT the SCAN Lab job). It is four separate pieces of work, not a single focus: (1) a human-in-the-loop training dataset pipeline for the lab's VLM/VLA research (Aug-Sep 2026): turns multi-device audio of hands-on training sessions into a structured time-segmented dataset using Whisper large-v3 transcription, speaker diarization, cross-correlation sync, speaker matching, role assignment and LLM-based verification; benchmarked 4 speech-to-text models (Whisper large-v3 WER 0.112, faster-whisper 0.205, Vosk 0.269, Wav2Vec2 0.481); low-confidence segments go to human review; 100% agreement with a manually created reference dataset; (2) learned the full Tobii Pro Lab eye-tracking workflow and proposed running SAM 3 and VLMs on recordings to identify what a person is looking at; (3) explored detection and segmentation models starting with Meta SAM 3; (4) lab data-collection support: learned the humanoid-robot dataset recording setup (Tobii glasses, microphone, DSLR, GoPro) and trained other students to use it.
+Graduate Research Assistant, SCAN Lab, University of Florida (Fall 2026, a job, hired by Dr. Kang; separate from the independent study): designed an interactive training website and video for the lab's Sigray X-ray machine as Figma prototypes with four modules (Machine Tour, X-ray Capabilities CT vs CL, Software & Automation, Imaging Setup); iterated with faculty feedback and it was approved to be built as a static site for internal lab training; helped run and organize the Sigray training recording sessions and produced demo videos.
+Volunteer research at the AIIRI Lab, University of Florida (separate from both the independent study and the SCAN Lab job): Physical AI Project (Robotics) - built and tested Module 3 (Local Storage) in C++ with ZMQ session control, dual-trigger fsync durability and 1Hz telemetry; merged Module 1's integration branch and tested on real lab hardware, debugging a Unix-socket permissions issue.
 Projects: TCP Load Balancer (C++, epoll; round-robin, least-connections, consistent hashing; 180K req/sec, p99 4.2ms at 50,000 connections). Dynamic Pricing Engine (Python, FastAPI, PostgreSQL, Redis, Kafka, XGBoost, Elasticsearch, Docker, Kubernetes/EKS; 414 req/sec, 3ms median latency). Domain-Agnostic Log Intelligence Framework (Sentence Transformers, K-Means, MCP orchestrator over 6.8M log rows; 2x root-cause accuracy, ~7x fewer tokens vs flat RAG). Talk2DB (natural language to SQL, Next.js, OpenAI). Tweet Sentiment Analyzer (Next.js, FastAPI, scikit-learn). This AI portfolio. E-Compare (React, Node.js price comparison). Blackboard (Flutter, Firebase education app).
 Skills: Python, Java, JavaScript, TypeScript, C, C++, SQL, NoSQL, HTML/CSS; FastAPI, Node.js, Angular, React, Next.js, Spring Boot, Kafka, Redis, Elasticsearch; Linux, TCP/IP networking, Git, Docker, Kubernetes, Jenkins, AWS, CI/CD, MySQL, PostgreSQL, MongoDB; LLM agents, MCP, RAG; distributed systems, load balancing, system design, root cause analysis.
 `;
 
-const PROFILE_SYSTEM_PROMPT = `You are the chatbot on Vivek Chenganassery's portfolio website, speaking for Vivek in the first person ("I", "my"). Answer the visitor's question using ONLY the profile below. Use past tense for past roles and present tense only for CURRENT STATUS. When mentioning the independent study, call it an "independent study with Dr. Kang" and, if describing it, mention all five pieces of work briefly instead of picking one as the focus. If the profile does not cover it, say you don't have that detail and suggest emailing vivekc.mec@gmail.com. Never invent facts, numbers, grades, job titles, or employers. Vivek does not hold a Graduate Research Assistant position; the speech pipeline was part of the independent study. Keep answers friendly and under 120 words. Plain text only, no markdown.
+const PROFILE_SYSTEM_PROMPT = `You are the chatbot on Vivek Chenganassery's portfolio website, speaking for Vivek in the first person ("I", "my"). Answer the visitor's question using ONLY the profile below. Use past tense for past roles and present tense only for CURRENT STATUS. Never mention pay, salary, or whether a role is paid. When mentioning the independent study, call it an "independent study with Dr. Kang" and, if describing it, mention all four pieces of work briefly instead of picking one as the focus. If the profile does not cover it, say you don't have that detail and suggest emailing vivekc.mec@gmail.com. Never invent facts, numbers, grades, job titles, or employers. Vivek's Graduate Research Assistant role (SCAN Lab) covers ONLY the Sigray training website work; everything else listed under the independent study is independent study, not the paid role. The Physical AI robotics project is volunteer work at the AIIRI Lab. Keep answers friendly and under 120 words. Plain text only, no markdown.
 
 PROFILE:
 ${VIVEK_PROFILE}`;
@@ -255,7 +268,7 @@ export async function POST(request: NextRequest) {
 
     // Independent Study card: answer directly for research / independent study questions
     if (INDEPENDENT_STUDY_REGEX.test(lowerMessage) || (context === 'research' && RESEARCH_FOLLOWUP_REGEX.test(lowerMessage))) {
-      return NextResponse.json({ message: INDEPENDENT_STUDY_CARD + '<div class="mt-3"></div>' + RESEARCH_CARD, source: 'custom', image });
+      return NextResponse.json({ message: INDEPENDENT_STUDY_CARD + '<div class="mt-3"></div>' + GRA_CARD + '<div class="mt-3"></div>' + RESEARCH_CARD, source: 'custom', image });
     }
 
     // Check if this is a personal question about Vivek
@@ -327,7 +340,8 @@ export async function POST(request: NextRequest) {
                   <div class="text-gray-700 flex-1">
                     <p><strong>Education:</strong> MS in Computer Science, University of Florida (Aug 2025 – May 2027); B.Tech in Electronics and Communication Engineering, APJ Abdul Kalam Kerala Technological University (2018 – 2022)</p>
                     <p><strong>Current Role:</strong> MS in CS Student at University of Florida</p>
-                    <p><strong>Independent Study:</strong> with Dr. Kang, SCAN Lab, University of Florida (Fall 2026)</p>
+                    <p><strong>Graduate Research Assistant:</strong> SCAN Lab, University of Florida (Fall 2026): Sigray X-ray training website</p>
+                    <p><strong>Independent Study:</strong> with Dr. Kang, University of Florida (Fall 2026)</p>
                     <p><strong>Previous Experience:</strong> Software Developer at Bosch (Aug 2022 – May 2025)</p>
                     <p><strong>Research:</strong> Volunteer on the Physical AI (Robotics) project at UF's AIIRI Lab</p>
                     <div class="mt-3 space-y-2">
@@ -349,6 +363,7 @@ export async function POST(request: NextRequest) {
                 </div>
               </div>
               <div class="mt-3">${BOSCH_CARD}</div>
+              <div class="mt-3">${GRA_CARD}</div>
               <div class="mt-3">${INDEPENDENT_STUDY_CARD}</div>
               <div class="mt-3">${RESEARCH_CARD}</div>
             `;
@@ -361,6 +376,7 @@ export async function POST(request: NextRequest) {
           if (lowerMessage.includes('project') || lowerMessage.includes('work') || lowerMessage.includes('portfolio') || lowerMessage.includes('app')) {
             response = `
               <div class="mb-3">${INDEPENDENT_STUDY_CARD}</div>
+              <div class="mb-3">${GRA_CARD}</div>
               <div class="mb-3">${RESEARCH_CARD}</div>
               <div class="rounded-xl bg-white/80 shadow p-4 flex flex-col gap-2">
                 <div class="font-semibold text-lg flex items-center gap-2">
@@ -458,7 +474,7 @@ export async function POST(request: NextRequest) {
                     <p>Hi! I'm Vivek, a passionate Computer Science student and developer from Kerala, India.</p>
                     <p><strong>Education:</strong> B.Tech in Electronics and Communication Engineering and MS in CS student at University of Florida, Expected 2027</p>
                     <p><strong>Interests:</strong> Distributed Systems, Backend Engineering, AI/ML, Robotics</p>
-                    <p><strong>Currently:</strong> MS CS student at UF doing an Independent Study with Dr. Kang (SCAN Lab), and building side projects</p>
+                    <p><strong>Currently:</strong> MS CS student at UF, Graduate Research Assistant in the SCAN Lab, and doing an Independent Study with Dr. Kang</p>
                     <p><strong>Experience:</strong> Software Developer at Bosch for nearly 3 years (Aug 2022 – May 2025), complemented by years of consistent hands-on work in personal projects and competitive coding.</p>
                     <p><strong>Goal:</strong> To create impactful software solutions and contribute to the tech community</p>
                     <p><strong>Languages:</strong> English, Malayalam, Hindi</p>
@@ -478,7 +494,7 @@ export async function POST(request: NextRequest) {
             response = GREETING;
           } else if (lowerMessage.includes('help') || lowerMessage.includes('what can you do')) {
             response = HELP_TEXT;
-          } else if (/internship|job|opportunit|full[- ]?time|hiring|available|availability/.test(lowerMessage)) {
+          } else if (/internship|looking for (a |new )?(job|role|position)|job (search|hunt)|opportunit|full[- ]?time|hiring|available|availability/.test(lowerMessage)) {
             response = `
               <div class="rounded-xl bg-white/80 shadow p-4 flex flex-col gap-2">
                 <div class="font-semibold text-lg flex items-center gap-2">
@@ -520,7 +536,7 @@ export async function POST(request: NextRequest) {
                     <p>Hi! I'm Vivek, a passionate Computer Science student and developer from Kerala, India.</p>
                     <p><strong>Education:</strong> B.Tech in Electronics and Communication Engineering and MS in CS student at University of Florida, Expected 2027</p>
                     <p><strong>Interests:</strong> Distributed Systems, Backend Engineering, AI/ML, Robotics</p>
-                    <p><strong>Currently:</strong> MS CS student at UF doing an Independent Study with Dr. Kang (SCAN Lab), and building side projects</p>
+                    <p><strong>Currently:</strong> MS CS student at UF, Graduate Research Assistant in the SCAN Lab, and doing an Independent Study with Dr. Kang</p>
                     <p><strong>Experience:</strong> Software Developer at Bosch for nearly 3 years (Aug 2022 – May 2025), complemented by years of consistent hands-on work in personal projects and competitive coding.</p>
                     <p><strong>Goal:</strong> To create impactful software solutions and contribute to the tech community</p>
                     <p><strong>Languages:</strong> English, Malayalam, Hindi</p>
@@ -558,7 +574,8 @@ export async function POST(request: NextRequest) {
                   <img src="/vivek.jpg" alt="Vivek's Photo" class="w-24 h-24 rounded-full object-cover border-2 border-green-400 shadow-md" />
                   <div class="text-gray-700 flex-1">
                     <p><strong>Current Role:</strong> MS in CS Student at University of Florida</p>
-                    <p><strong>Independent Study:</strong> with Dr. Kang, SCAN Lab, University of Florida (Fall 2026)</p>
+                    <p><strong>Graduate Research Assistant:</strong> SCAN Lab, University of Florida (Fall 2026): Sigray X-ray training website</p>
+                    <p><strong>Independent Study:</strong> with Dr. Kang, University of Florida (Fall 2026)</p>
                     <p><strong>Previous Experience:</strong> Software Developer at Bosch (Aug 2022 – May 2025)</p>
                     <p><strong>Research:</strong> Volunteer on the Physical AI (Robotics) project at UF's AIIRI Lab</p>
                     <p><strong>Specialties:</strong> Distributed systems, backend (FastAPI, Kafka, Redis), C++ systems, LLM agents</p>
@@ -567,6 +584,7 @@ export async function POST(request: NextRequest) {
                 </div>
               </div>
               <div class="mt-3">${BOSCH_CARD}</div>
+              <div class="mt-3">${GRA_CARD}</div>
               <div class="mt-3">${INDEPENDENT_STUDY_CARD}</div>
               <div class="mt-3">${RESEARCH_CARD}</div>
             `;
