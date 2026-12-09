@@ -89,10 +89,10 @@ function AvailabilityCard() {
   return (
     <div className="rounded-xl bg-white/80 shadow p-4 flex flex-col gap-2">
       <div className="font-semibold text-lg flex items-center gap-2">
-        🟢 Open to Internships
+        🟢 Open to Internships &amp; Full-Time Roles
       </div>
       <div className="text-gray-700">
-        Actively searching for internships for <b>Summer 2026</b>.<br/>
+        Actively looking for <b>Summer 2027 internships</b> and <b>full-time roles</b> starting after I graduate in <b>May 2027</b>.<br/>
         If you have an opportunity or want to collaborate, feel free to reach out!
       </div>
     </div>

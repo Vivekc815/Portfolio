@@ -144,7 +144,7 @@ export default function Home() {
            className="p-3 rounded-full bg-white/80 backdrop-blur-md border border-white/40 shadow-lg hover:shadow-xl hover:scale-110 hover:bg-green-100 hover:text-green-700 transition-all duration-300">
           <Linkedin className="w-6 h-6 text-gray-700 group-hover:text-green-700 transition-colors" />
         </a>
-        <a href="/resume.pdf" download 
+        <a href="/Vivek_Chenganassery_Resume.pdf" download 
            className="p-3 rounded-full bg-white/80 backdrop-blur-md border border-white/40 shadow-lg hover:shadow-xl hover:scale-110 hover:bg-green-100 hover:text-green-700 transition-all duration-300">
           <FileText className="w-6 h-6 text-gray-700 group-hover:text-green-700 transition-colors" />
           </a>
@@ -165,10 +165,10 @@ export default function Home() {
             </div>
             <button
               onClick={() => setShowInternModal(true)}
-              className="absolute left-1/2 -bottom-4 -translate-x-1/2 px-3 sm:px-5 py-2 bg-green-600 text-white rounded-full shadow-lg border-2 border-white/80 hover:bg-green-700 transition-all text-xs sm:text-sm font-semibold z-10"
+              className="absolute left-1/2 -bottom-4 -translate-x-1/2 px-3 sm:px-5 py-2 bg-green-600 text-white rounded-full shadow-lg border-2 border-white/80 hover:bg-green-700 transition-all text-xs sm:text-sm font-semibold z-10 whitespace-nowrap"
               style={{ minWidth: 120 }}
             >
-              🟢 Open to Internships
+              🟢 Open to Work
             </button>
           </div>
           <h2 className="text-lg sm:text-2xl md:text-3xl font-semibold text-gray-800 text-center">Hey, I'm Vivek</h2>
@@ -257,19 +257,21 @@ export default function Home() {
             >
               ×
             </button>
-                          <Image src="/AppleMemojis1.jfif" alt="Memoji Avatar" width={90} height={90} className="rounded-full border-4 border-green-400 shadow mb-3" />
+                          <Image src="/AppleMemojis1.jpg" alt="Memoji Avatar" width={90} height={90} className="rounded-full border-4 border-green-400 shadow mb-3" />
             <h3 className="text-2xl font-bold text-gray-800 mb-1">Vivek C</h3>
-            <div className="text-green-700 font-semibold mb-2">Open to Internships: Summer 2026</div>
-            <p className="text-gray-700 text-center mb-4">Aspiring Software Engineer skilled in Python, C++, React JS, Node JS, Responsive UI Design, SQL, NoSQL, and Firebase. National-level badminton player, passionate about building efficient systems and learning new technologies.</p>
+            <div className="text-green-700 font-semibold mb-2 text-center">Open to Summer 2027 Internships &amp; Full-Time Roles</div>
+            <p className="text-gray-700 text-center mb-4">MS CS student at UF (graduating May 2027) and former Software Developer at Bosch. I build distributed systems, backend services, and AI tooling, and do research at UF's SCAN Lab. National-level badminton player.</p>
             <div className="flex flex-wrap gap-2 justify-center mb-4">
               <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Python</span>
               <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">C++</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">React JS</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Node JS</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">SQL</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">NoSQL</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Firebase</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Responsive UI</span>
+              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Java</span>
+              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">FastAPI</span>
+              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Kafka</span>
+              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Redis</span>
+              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Docker</span>
+              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Kubernetes</span>
+              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">AWS</span>
+              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">LLM Agents</span>
             </div>
             <div className="flex flex-col items-center gap-2">
               <a href="mailto:vivekc.mec@gmail.com" className="text-green-700 font-medium hover:underline">vivekc.mec@gmail.com</a>

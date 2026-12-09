@@ -430,14 +430,14 @@ export async function POST(request: NextRequest) {
             response = GREETING;
           } else if (lowerMessage.includes('help') || lowerMessage.includes('what can you do')) {
             response = HELP_TEXT;
-          } else if (lowerMessage.includes('internship') || lowerMessage.includes('job') || lowerMessage.includes('opportunity')) {
+          } else if (/internship|job|opportunit|full[- ]?time|hiring|available|availability/.test(lowerMessage)) {
             response = `
               <div class="rounded-xl bg-white/80 shadow p-4 flex flex-col gap-2">
                 <div class="font-semibold text-lg flex items-center gap-2">
-                  🟢 Open to Internships
+                  🟢 Open to Internships & Full-Time Roles
                 </div>
                 <div class="text-gray-700">
-                  Yes! I'm actively looking for internship opportunities for <strong>Summer 2026</strong>.<br/>
+                  Yes! I'm actively looking for <strong>Summer 2027 internships</strong> and <strong>full-time roles</strong> starting after I graduate in <strong>May 2027</strong>.<br/>
                   I'm interested in roles in web development, software engineering, and AI/ML.<br/>
                   Feel free to reach out if you have an opportunity or want to collaborate!
                 </div>
@@ -514,7 +514,7 @@ export async function POST(request: NextRequest) {
                     <p><strong>Previous Experience:</strong> Software Developer at Bosch (Aug 2022 – May 2025)</p>
                     <p><strong>Research:</strong> Graduate Research Assistant and Physical AI (Robotics) project at UF's SCAN Lab</p>
                     <p><strong>Specialties:</strong> Distributed systems, backend (FastAPI, Kafka, Redis), C++ systems, LLM agents</p>
-                    <p><strong>Looking For:</strong> Internship opportunities for Summer 2026</p>
+                    <p><strong>Looking For:</strong> Summer 2027 internships and full-time roles (graduating May 2027)</p>
                   </div>
                 </div>
               </div>
