@@ -41,14 +41,62 @@ const INDEPENDENT_STUDY_CARD = `
   </div>
 `;
 
+// SCAN Lab research roles (from resume)
+const RESEARCH_CARD = `
+  <div class="rounded-xl bg-white/80 border border-emerald-200 shadow p-4 flex flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="font-semibold text-lg">🤖 Research Experience</span>
+      <span class="bg-emerald-600 text-white rounded-full px-3 py-0.5 text-xs font-semibold">SCAN Lab · University of Florida</span>
+    </div>
+    <div class="text-gray-700 space-y-3">
+      <div>
+        <p><strong>Physical AI Project (Robotics)</strong></p>
+        <p class="text-xs text-emerald-700 ml-4 font-semibold">C++ · ZMQ · Unix Sockets · Real-Hardware Lab</p>
+        <p class="text-sm text-gray-600 ml-4">Built and fully tested Module 3 (Local Storage) in C++: ZMQ session control, dual-trigger fsync durability, and 1Hz telemetry</p>
+        <p class="text-sm text-gray-600 ml-4">Merged Module 1's integration branch and tested it on real lab hardware, debugging a Unix-socket permissions issue</p>
+      </div>
+      <div>
+        <p><strong>Graduate Research Assistant</strong></p>
+        <p class="text-xs text-emerald-700 ml-4 font-semibold">Python · Whisper · LLM Verification</p>
+        <p class="text-sm text-gray-600 ml-4">Built an audio-to-structured-data ML pipeline (transcription, diarization, LLM-based verification), achieving 100% factual accuracy</p>
+        <p class="text-sm text-gray-600 ml-4">Benchmarked 4 ASR models and added human-in-the-loop review for low-confidence outputs</p>
+      </div>
+    </div>
+  </div>
+`;
+
+const BOSCH_CARD = `
+  <div class="rounded-xl bg-white/80 shadow p-4 flex flex-col gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="font-semibold text-lg">💼 Software Developer, Bosch</span>
+      <span class="bg-gray-100 text-gray-700 border border-gray-300 rounded-full px-3 py-0.5 text-xs font-semibold">Aug 2022 – May 2025 · Coimbatore, India</span>
+    </div>
+    <ul class="list-disc ml-5 text-sm text-gray-600 space-y-1">
+      <li>Designed and deployed a FastAPI microservice to ingest and resolve conflicts across concurrent multi-version configurations, cutting manual merge overhead by 80%</li>
+      <li>Engineered a DAG-based execution scheduler in C++ for 30+ concurrent modules using topological sorting, resolving inter-process dependencies and reducing scheduling failures to 0%</li>
+      <li>Built an LLM-driven triage agent that analyzed CI failure clusters, determined root causes and escalation paths, and created tickets through internal APIs using function calling, reducing escalation time by 20%</li>
+      <li>Modernized legacy C++ modules via a model-based code-generation workflow, expanding unit test coverage and leading peer code reviews, reducing deployment effort by 25%</li>
+      <li>Led production engineering and incident response for cloud-hosted VW integrations, using root-cause analysis to maintain 99.9% uptime and reduce recurring live outages by 25%</li>
+    </ul>
+  </div>
+`;
+
+const SKILLS_LINES = `
+              <p><strong>Languages:</strong> Python, Java, JavaScript, TypeScript, C, C++, SQL, NoSQL, HTML/CSS</p>
+              <p><strong>Systems & Backend:</strong> FastAPI, Node.js, Angular, React.js, Next.js, Spring Boot, Kafka, Redis, Elasticsearch</p>
+              <p><strong>Infrastructure:</strong> Linux, TCP/IP Networking, Git, Docker, Kubernetes, Jenkins, AWS, CI/CD, MySQL, PostgreSQL, MongoDB</p>
+              <p><strong>AI & Machine Learning:</strong> LLM agents & function calling, MCP, RAG, Sentence Transformers, XGBoost, Whisper (ASR), VLMs, SAM 3, scikit-learn</p>
+              <p><strong>Practices:</strong> Distributed Systems, Load Balancing, System Design, Root Cause Analysis, Secure API Development</p>
+              <p><strong>Collaboration:</strong> Agile, Cross-functional Teamwork, Process Improvement, Task Prioritization</p>`;
+
 const GREETING = "Hi! I'm Vivek's chatbot. Ask about my Independent Study at UF's SCAN Lab, or about my skills, projects, experience, or contact information.";
 
 const HELP_TEXT = "I can help you learn about Vivek! Here are some things you can ask me about:\n\n• Independent Study at UF's SCAN Lab\n• Skills and technologies\n• Projects and portfolio\n• Work experience and resume\n• Contact information\n• Personal background\n\nJust ask me anything!";
 
 // Clearly about Vivek's independent study, from any chat
-const INDEPENDENT_STUDY_REGEX = /(independent study|scan lab|sigray|\b(your|vivek'?s|his) (research|lab|annotation|eye[- ]?tracking|tobii|x-?ray))/i;
+const INDEPENDENT_STUDY_REGEX = /(independent study|scan lab|sigray|physical ai project|research assistant|research experience|\b(your|vivek'?s|his) (research|lab|annotation|eye[- ]?tracking|tobii|x-?ray))/i;
 // Follow-ups that count as being about the independent study only inside the Research chat
-const RESEARCH_FOLLOWUP_REGEX = /(research|tobii|eye[- ]?track|x-?ray|annotation|\bsam ?3\b|\bvlms?\b|\bvla\b|figma|training (site|website|video)|lab|study|tell me more|more details)/i;
+const RESEARCH_FOLLOWUP_REGEX = /(research|tobii|eye[- ]?track|x-?ray|annotation|\bsam ?3\b|\bvlms?\b|\bvla\b|figma|training (site|website|video)|lab|study|tell me more|more details|physical ai|robotics|zmq|whisper|asr|audio)/i;
 
 // Function to check if message is personal/about Vivek
 function isPersonalQuestion(message: string): boolean {
@@ -159,7 +207,7 @@ export async function POST(request: NextRequest) {
 
     // Independent Study card: answer directly for research / independent study questions
     if (INDEPENDENT_STUDY_REGEX.test(lowerMessage) || (context === 'research' && RESEARCH_FOLLOWUP_REGEX.test(lowerMessage))) {
-      return NextResponse.json({ message: INDEPENDENT_STUDY_CARD, source: 'custom', image });
+      return NextResponse.json({ message: INDEPENDENT_STUDY_CARD + '<div class="mt-3"></div>' + RESEARCH_CARD, source: 'custom', image });
     }
 
     // Check if this is a personal question about Vivek
@@ -174,14 +222,7 @@ export async function POST(request: NextRequest) {
             <div class="font-semibold text-lg flex items-center gap-2">
               💻 Technical Skills
             </div>
-            <div class="text-gray-700">
-              <p><strong>Programming Languages:</strong> Python, C++, Embedded C, Java, JavaScript, TypeScript</p>
-              <p><strong>Web Development:</strong> Next.js, React JS, Responsive UI Design, HTML, CSS, Tailwind CSS</p>
-              <p><strong>Databases:</strong> Firebase, SQL, NoSQL, MongoDB, PostgreSQL</p>
-              <p><strong>AI & Machine Learning:</strong> OpenCV, Random Forest, TensorFlow, Scikit-learn</p>
-              <p><strong>Tools & Version Control:</strong> Git, SDOM, ASCET, ECUTEST, Docker, AWS</p>
-              <p><strong>Embedded Systems:</strong> Microcontrollers, Real-time Systems, Hardware Programming</p>
-              <p><strong>Other:</strong> REST APIs, WebSockets, Microservices, CI/CD</p>
+            <div class="text-gray-700">${SKILLS_LINES}
             </div>
           </div>
         `;
@@ -217,14 +258,7 @@ export async function POST(request: NextRequest) {
                 <div class="font-semibold text-lg flex items-center gap-2">
                   💻 Technical Skills
                 </div>
-                <div class="text-gray-700">
-                  <p><strong>Programming Languages:</strong> Python, C++, Embedded C, Java, JavaScript, TypeScript</p>
-                  <p><strong>Web Development:</strong> Next.js, React JS, Responsive UI Design, HTML, CSS, Tailwind CSS</p>
-                  <p><strong>Databases:</strong> Firebase, SQL, NoSQL, MongoDB, PostgreSQL</p>
-                  <p><strong>AI & Machine Learning:</strong> OpenCV, Random Forest, TensorFlow, Scikit-learn</p>
-                  <p><strong>Tools & Version Control:</strong> Git, SDOM, ASCET, ECUTEST, Docker, AWS</p>
-                  <p><strong>Embedded Systems:</strong> Microcontrollers, Real-time Systems, Hardware Programming</p>
-                  <p><strong>Other:</strong> REST APIs, WebSockets, Microservices, CI/CD</p>
+                <div class="text-gray-700">${SKILLS_LINES}
                 </div>
               </div>
             `;
@@ -243,11 +277,11 @@ export async function POST(request: NextRequest) {
                 <div class="flex gap-4">
                   <img src="/vivek.jpg" alt="Vivek's Photo" class="w-24 h-24 rounded-full object-cover border-2 border-green-400 shadow-md" />
                   <div class="text-gray-700 flex-1">
-                    <p><strong>Education:</strong> B.Tech in Electronics and Communication Engineering from Model Engineering College and MS in CS student at University of Florida, Expected 2027</p>
+                    <p><strong>Education:</strong> MS in Computer Science, University of Florida (Aug 2025 – May 2027); B.Tech in Electronics and Communication Engineering, APJ Abdul Kalam Kerala Technological University (2018 – 2022)</p>
                     <p><strong>Current Role:</strong> MS in CS Student at University of Florida</p>
                     <p><strong>Independent Study:</strong> SCAN Lab, University of Florida (Fall 2026)</p>
-                    <p><strong>Previous Experience:</strong> Software Engineer at Bosch (3 years)</p>
-                    <p><strong>Additional Experience:</strong> Years of hands-on work in personal projects and competitive coding</p>
+                    <p><strong>Previous Experience:</strong> Software Developer at Bosch (Aug 2022 – May 2025)</p>
+                    <p><strong>Research:</strong> Graduate Research Assistant and Physical AI (Robotics) project at UF's SCAN Lab</p>
                     <div class="mt-3 space-y-2">
                       <p><strong>View Resume:</strong></p>
                       <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
@@ -266,7 +300,9 @@ export async function POST(request: NextRequest) {
                   </div>
                 </div>
               </div>
+              <div class="mt-3">${BOSCH_CARD}</div>
               <div class="mt-3">${INDEPENDENT_STUDY_CARD}</div>
+              <div class="mt-3">${RESEARCH_CARD}</div>
             `;
           } else {
             response = "I can help you with my resume and experience! Ask me about my education, work experience, or view my resume.";
@@ -277,13 +313,35 @@ export async function POST(request: NextRequest) {
           if (lowerMessage.includes('project') || lowerMessage.includes('work') || lowerMessage.includes('portfolio') || lowerMessage.includes('app')) {
             response = `
               <div class="mb-3">${INDEPENDENT_STUDY_CARD}</div>
+              <div class="mb-3">${RESEARCH_CARD}</div>
               <div class="rounded-xl bg-white/80 shadow p-4 flex flex-col gap-2">
                 <div class="font-semibold text-lg flex items-center gap-2">
-                  🚀 Personal Projects
+                  🚀 Projects
                 </div>
                 <div class="text-gray-700 space-y-3">
                   <div>
-                    <p><strong>1. Talk2DB - AI-powered Natural Language to SQL Converter</strong></p>
+                    <p><strong>1. TCP Load Balancer — L4 Load Balancing System</strong></p>
+                    <p class="text-xs text-emerald-700 ml-4 font-semibold">C++ · epoll · Linux Networking</p>
+                    <p class="text-sm text-gray-600 ml-4">Built an L4 TCP load balancer in C++ (epoll async I/O) with round-robin, least-connections, and consistent hashing across 5 backends</p>
+                    <p class="text-sm text-gray-600 ml-4">Benchmarked with wrk under 50,000 concurrent connections: 180K req/sec with p99 latency of 4.2ms</p>
+                  </div>
+
+                  <div>
+                    <p><strong>2. Dynamic Pricing Engine</strong></p>
+                    <p class="text-xs text-emerald-700 ml-4 font-semibold">Python · FastAPI · PostgreSQL · Redis · Kafka · XGBoost · Elasticsearch · Docker</p>
+                    <p class="text-sm text-gray-600 ml-4">Built a real-time pricing engine with XGBoost surge predictions: 414 req/sec, 3ms median latency, 100% success</p>
+                    <p class="text-sm text-gray-600 ml-4">Decoupled reads/writes via Redis and async Kafka; autoscaled on Kubernetes/EKS with sub-5ms latency at 2x traffic</p>
+                  </div>
+
+                  <div>
+                    <p><strong>3. Domain-Agnostic Log Intelligence Framework</strong></p>
+                    <p class="text-xs text-emerald-700 ml-4 font-semibold">Python · Sentence Transformers · K-Means · MCP</p>
+                    <p class="text-sm text-gray-600 ml-4">Built a log intelligence pipeline over a 1.5GB corpus (6.8M rows) using Sentence Transformer embeddings, K-Means clustering, and an MCP-based orchestrator to narrow 6.8M rows to ~40 high-signal candidates per query</p>
+                    <p class="text-sm text-gray-600 ml-4">Mitigated LLM hallucination via high-signal context constraints: 2x root-cause accuracy and ~7x fewer tokens vs. flat RAG on a 10-incident benchmark</p>
+                  </div>
+
+                  <div>
+                    <p><strong>4. Talk2DB - AI-powered Natural Language to SQL Converter</strong></p>
                     <p class="text-sm text-gray-600 ml-4">Built with Next.js 15, TypeScript, and OpenAI GPT-3.5-turbo API</p>
                     <p class="text-sm text-gray-600 ml-4">Features modern UI with Framer Motion animations and responsive design</p>
                     <p class="text-sm text-gray-600 ml-4">Implements RESTful API endpoints with comprehensive error handling</p>
@@ -292,7 +350,7 @@ export async function POST(request: NextRequest) {
                   </div>
                   
                   <div>
-                    <p><strong>2. Tweet Sentimental Analyzer Beta</strong></p>
+                    <p><strong>5. Tweet Sentimental Analyzer Beta</strong></p>
                     <p class="text-sm text-gray-600 ml-4">Tweet Sentiment Analyzer | Next.js, TypeScript, Python, FastAPI, scikit-learn</p>
                     <p class="text-sm text-gray-600 ml-4">Built full-stack ML web app with custom sentiment analysis model</p>
                     <p class="text-sm text-gray-600 ml-4">Deployed on Railway (backend) and Vercel (frontend) with cross-platform compatibility</p>
@@ -301,12 +359,12 @@ export async function POST(request: NextRequest) {
                   </div>
                   
                   <div>
-                    <p><strong>3. AI Portfolio</strong></p>
+                    <p><strong>6. AI Portfolio</strong></p>
                     <p class="text-sm text-gray-600 ml-4">This portfolio website with AI chatbot integration</p>
                   </div>
                   
                   <div>
-                    <p><strong>4. E-Compare</strong></p>
+                    <p><strong>7. E-Compare</strong></p>
                     <p class="text-sm text-gray-600 ml-4">Developed an application using React.js for the frontend and Node.js powered by Express for the backend</p>
                     <p class="text-sm text-gray-600 ml-4">Assists customers to make better buys across e-commerce websites</p>
                     <p class="text-sm text-gray-600 ml-4">Allows users to search for a product, compare prices across various e-commerce websites</p>
@@ -314,7 +372,7 @@ export async function POST(request: NextRequest) {
                   </div>
                   
                   <div>
-                    <p><strong>5. Blackboard</strong></p>
+                    <p><strong>8. Blackboard</strong></p>
                     <p class="text-sm text-gray-600 ml-4">Contributed to develop an application based on Flutter for educational purposes</p>
                     <p class="text-sm text-gray-600 ml-4">Acts as an interface application between faculty, admin, and students</p>
                     <p class="text-sm text-gray-600 ml-4">Built using Flutter for frontend and Firebase for backend development</p>
@@ -336,14 +394,7 @@ export async function POST(request: NextRequest) {
                 <div class="font-semibold text-lg flex items-center gap-2">
                   💻 Technical Skills
                 </div>
-                <div class="text-gray-700">
-                  <p><strong>Programming Languages:</strong> Python, C++, Embedded C, Java, JavaScript, TypeScript</p>
-                  <p><strong>Web Development:</strong> Next.js, React JS, Responsive UI Design, HTML, CSS, Tailwind CSS</p>
-                  <p><strong>Databases:</strong> Firebase, SQL, NoSQL, MongoDB, PostgreSQL</p>
-                  <p><strong>AI & Machine Learning:</strong> OpenCV, Random Forest, TensorFlow, Scikit-learn</p>
-                  <p><strong>Tools & Version Control:</strong> Git, SDOM, ASCET, ECUTEST, Docker, AWS</p>
-                  <p><strong>Embedded Systems:</strong> Microcontrollers, Real-time Systems, Hardware Programming</p>
-                  <p><strong>Other:</strong> REST APIs, WebSockets, Microservices, CI/CD</p>
+                <div class="text-gray-700">${SKILLS_LINES}
                 </div>
               </div>
             `;
@@ -358,9 +409,9 @@ export async function POST(request: NextRequest) {
                   <div class="text-gray-700 flex-1">
                     <p>Hi! I'm Vivek, a passionate Computer Science student and developer from Kerala, India.</p>
                     <p><strong>Education:</strong> B.Tech in Electronics and Communication Engineering and MS in CS student at University of Florida, Expected 2027</p>
-                    <p><strong>Interests:</strong> Web Development, AI/ML, Open Source, Problem Solving</p>
+                    <p><strong>Interests:</strong> Distributed Systems, Backend Engineering, AI/ML, Robotics</p>
                     <p><strong>Currently:</strong> Independent Study at UF's SCAN Lab (vision-language AI, eye-tracking, lab training tools) and building side projects</p>
-                    <p><strong>Experience:</strong> Software Engineer with 3 years of experience at Bosch, complemented by years of consistent hands-on work in personal projects and competitive coding.</p>
+                    <p><strong>Experience:</strong> Software Developer at Bosch for nearly 3 years (Aug 2022 – May 2025), complemented by years of consistent hands-on work in personal projects and competitive coding.</p>
                     <p><strong>Goal:</strong> To create impactful software solutions and contribute to the tech community</p>
                     <p><strong>Languages:</strong> English, Malayalam, Hindi</p>
                     <p><strong>Fun Fact:</strong> My code runs better than my sleep schedule! 😄</p>
@@ -403,7 +454,7 @@ export async function POST(request: NextRequest) {
                   <div class="text-gray-700 flex-1">
                     <p><strong>Undergraduate:</strong> I completed my UG from Government Model Engineering College in Electronics and Communication Engineering</p>
                     <p><strong>Current:</strong> MS in Computer Science student at University of Florida, Expected 2027</p>
-                    <p><strong>Experience:</strong> Software Engineer with 3 years of experience at Bosch</p>
+                    <p><strong>Experience:</strong> Software Developer at Bosch for nearly 3 years (Aug 2022 – May 2025)</p>
                     <p><strong>Focus:</strong> Web Development, AI/ML, Embedded Systems, and Software Engineering</p>
                   </div>
                 </div>
@@ -420,9 +471,9 @@ export async function POST(request: NextRequest) {
                   <div class="text-gray-700 flex-1">
                     <p>Hi! I'm Vivek, a passionate Computer Science student and developer from Kerala, India.</p>
                     <p><strong>Education:</strong> B.Tech in Electronics and Communication Engineering and MS in CS student at University of Florida, Expected 2027</p>
-                    <p><strong>Interests:</strong> Web Development, AI/ML, Open Source, Problem Solving</p>
+                    <p><strong>Interests:</strong> Distributed Systems, Backend Engineering, AI/ML, Robotics</p>
                     <p><strong>Currently:</strong> Independent Study at UF's SCAN Lab (vision-language AI, eye-tracking, lab training tools) and building side projects</p>
-                    <p><strong>Experience:</strong> Software Engineer with 3 years of experience at Bosch, complemented by years of consistent hands-on work in personal projects and competitive coding.</p>
+                    <p><strong>Experience:</strong> Software Developer at Bosch for nearly 3 years (Aug 2022 – May 2025), complemented by years of consistent hands-on work in personal projects and competitive coding.</p>
                     <p><strong>Goal:</strong> To create impactful software solutions and contribute to the tech community</p>
                     <p><strong>Languages:</strong> English, Malayalam, Hindi</p>
                     <p><strong>Fun Fact:</strong> My code runs better than my sleep schedule! 😄</p>
@@ -440,9 +491,10 @@ export async function POST(request: NextRequest) {
                   <img src="/vivek.jpg" alt="Vivek's Photo" class="w-24 h-24 rounded-full object-cover border-2 border-green-400 shadow-md" />
                   <div class="text-gray-700 flex-1">
                     <p><strong>Current:</strong> MS in Computer Science at University of Florida</p>
-                    <p><strong>Expected Graduation:</strong> 2027</p>
-                    <p><strong>Undergraduate:</strong> B.Tech in Electronics and Communication Engineering from Government Model Engineering College</p>
-                    <p><strong>Focus Areas:</strong> Web Development, AI/ML, Software Engineering, Embedded Systems</p>
+                    <p><strong>Dates:</strong> Aug 2025 – May 2027</p>
+                    <p><strong>Coursework:</strong> Machine Learning, Data Engineering, Advanced Data Structures, Data Science, Distributed Systems, Software Engineering</p>
+                    <p><strong>Undergraduate:</strong> B.Tech in Electronics and Communication Engineering, Government Model Engineering College (APJ Abdul Kalam Kerala Technological University), 2018 – 2022</p>
+                    <p><strong>Focus Areas:</strong> Distributed Systems, Backend Engineering, AI/ML, Robotics</p>
                     <p><strong>Current Status:</strong> Graduate student building innovative projects</p>
                   </div>
                 </div>
@@ -459,14 +511,16 @@ export async function POST(request: NextRequest) {
                   <div class="text-gray-700 flex-1">
                     <p><strong>Current Role:</strong> MS in CS Student at University of Florida</p>
                     <p><strong>Independent Study:</strong> SCAN Lab, University of Florida (Fall 2026)</p>
-                    <p><strong>Previous Experience:</strong> Software Engineer at Bosch (3 years)</p>
-                    <p><strong>Additional Experience:</strong> Years of hands-on work in personal projects and competitive coding</p>
-                    <p><strong>Specialties:</strong> Web Development, React, Node.js, Python, AI/ML</p>
+                    <p><strong>Previous Experience:</strong> Software Developer at Bosch (Aug 2022 – May 2025)</p>
+                    <p><strong>Research:</strong> Graduate Research Assistant and Physical AI (Robotics) project at UF's SCAN Lab</p>
+                    <p><strong>Specialties:</strong> Distributed systems, backend (FastAPI, Kafka, Redis), C++ systems, LLM agents</p>
                     <p><strong>Looking For:</strong> Internship opportunities for Summer 2026</p>
                   </div>
                 </div>
               </div>
+              <div class="mt-3">${BOSCH_CARD}</div>
               <div class="mt-3">${INDEPENDENT_STUDY_CARD}</div>
+              <div class="mt-3">${RESEARCH_CARD}</div>
             `;
           } else {
             response = "I'm here to help you learn about Vivek! You can ask me about his skills, projects, experience, contact information, or anything else. What would you like to know?";
