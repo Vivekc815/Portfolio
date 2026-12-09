@@ -89,6 +89,17 @@ const SKILLS_LINES = `
               <p><strong>Practices:</strong> Distributed Systems, Load Balancing, System Design, Root Cause Analysis, Secure API Development</p>
               <p><strong>Collaboration:</strong> Agile, Cross-functional Teamwork, Process Improvement, Task Prioritization</p>`;
 
+const PERSONAL_FALLBACKS = [
+  "I can help you with contact information! Try asking about my email, GitHub, phone number, or location.",
+  "I can tell you about my technical skills! Ask me about programming languages, frameworks, tools, or specific technologies I work with.",
+  "I can help you with my resume and experience! Ask me about my education, work experience, or view my resume.",
+  "I can tell you about my projects! Ask me about specific projects, technologies used, or my portfolio work.",
+  "I can tell you about myself! Ask me about my background, interests, or what I'm currently working on.",
+  "I'm here to help you learn about Vivek! You can ask me about his skills, projects, experience, contact information, or anything else. What would you like to know?",
+];
+
+const AI_UNAVAILABLE = "Sorry, I am having trouble connecting to my AI service right now. Please try again later, or ask me about Vivek's Independent Study, projects, experience, or skills.";
+
 const GREETING = "Hi! I'm Vivek's chatbot. Ask about my Independent Study at UF's SCAN Lab, or about my skills, projects, experience, or contact information.";
 
 const HELP_TEXT = "I can help you learn about Vivek! Here are some things you can ask me about:\n\n• Independent Study at UF's SCAN Lab\n• Skills and technologies\n• Projects and portfolio\n• Work experience and resume\n• Contact information\n• Personal background\n\nJust ask me anything!";
@@ -140,8 +151,32 @@ function isPersonalQuestion(message: string): boolean {
   return personalKeywords.some(keyword => lowerMessage.includes(keyword.toLowerCase()));
 }
 
+// Plain-text profile so OpenAI can answer questions about Vivek that no card covers
+const VIVEK_PROFILE = `
+Name: Vivek Chenganassery. From Kerala, India; now in Gainesville, Florida. Speaks English, Malayalam, Hindi. National-level badminton player.
+Availability: open to Summer 2027 internships and full-time roles starting after graduating in May 2027.
+Contact: email vivekc.mec@gmail.com, GitHub github.com/Vivekc815, LinkedIn linkedin.com/in/vivek-c-465473185.
+Education: MS in Computer Science, University of Florida (Aug 2025 - May 2027); coursework: Machine Learning, Data Engineering, Advanced Data Structures, Data Science, Distributed Systems, Software Engineering. B.Tech in Electronics and Communication Engineering, Government Model Engineering College (APJ Abdul Kalam Kerala Technological University), 2018 - 2022.
+Work: Software Developer at Bosch, Coimbatore, India (Aug 2022 - May 2025): FastAPI microservice resolving conflicts across concurrent multi-version configurations (80% less manual merge work); DAG-based execution scheduler in C++ for 30+ concurrent modules using topological sorting (scheduling failures reduced to 0%); LLM-driven triage agent for CI failure clusters using function calling to create tickets (20% faster escalation); modernized legacy C++ via model-based code generation with more unit tests and peer code reviews (25% less deployment effort); production engineering and incident response for cloud-hosted VW integrations with root-cause analysis (99.9% uptime, 25% fewer recurring outages).
+Independent Study, SCAN Lab, University of Florida (Fall 2026), advised by Dr. Kang: human-in-the-loop data annotation for VLM/VLA research with the agentic AI sub-team; learned the full Tobii Pro Lab eye-tracking workflow and proposed running SAM 3 and VLMs on recordings to identify what a person is looking at; explored detection and segmentation models starting with Meta SAM 3; designed a Figma prototype for an interactive training video and website for the lab's Sigray X-ray machine (modules: Machine Tour, X-ray Capabilities CT vs CL, Software & Automation, Imaging Setup), approved to be built as a static site, and produced demo videos.
+Research, SCAN Lab: Physical AI Project (Robotics) - built and tested Module 3 (Local Storage) in C++ with ZMQ session control, dual-trigger fsync durability and 1Hz telemetry; merged Module 1's integration branch and tested on real lab hardware, debugging a Unix-socket permissions issue. Graduate Research Assistant - audio-to-structured-data ML pipeline (Whisper transcription, diarization, LLM-based verification) with 100% factual accuracy; benchmarked 4 ASR models; human-in-the-loop review for low-confidence outputs.
+Projects: TCP Load Balancer (C++, epoll; round-robin, least-connections, consistent hashing; 180K req/sec, p99 4.2ms at 50,000 connections). Dynamic Pricing Engine (Python, FastAPI, PostgreSQL, Redis, Kafka, XGBoost, Elasticsearch, Docker, Kubernetes/EKS; 414 req/sec, 3ms median latency). Domain-Agnostic Log Intelligence Framework (Sentence Transformers, K-Means, MCP orchestrator over 6.8M log rows; 2x root-cause accuracy, ~7x fewer tokens vs flat RAG). Talk2DB (natural language to SQL, Next.js, OpenAI). Tweet Sentiment Analyzer (Next.js, FastAPI, scikit-learn). This AI portfolio. E-Compare (React, Node.js price comparison). Blackboard (Flutter, Firebase education app).
+Skills: Python, Java, JavaScript, TypeScript, C, C++, SQL, NoSQL, HTML/CSS; FastAPI, Node.js, Angular, React, Next.js, Spring Boot, Kafka, Redis, Elasticsearch; Linux, TCP/IP networking, Git, Docker, Kubernetes, Jenkins, AWS, CI/CD, MySQL, PostgreSQL, MongoDB; LLM agents, MCP, RAG; distributed systems, load balancing, system design, root cause analysis.
+`;
+
+const PROFILE_SYSTEM_PROMPT = `You are the chatbot on Vivek Chenganassery's portfolio website, speaking for Vivek in the first person ("I", "my"). Answer the visitor's question using ONLY the profile below. If the profile does not cover it, say you don't have that detail and suggest emailing vivekc.mec@gmail.com. Never invent facts, numbers, grades, or employers. Keep answers friendly and under 120 words. Plain text only, no markdown.
+
+PROFILE:
+${VIVEK_PROFILE}`;
+
+const GENERAL_SYSTEM_PROMPT = 'You are a helpful AI assistant. Provide clear, concise, and accurate responses to technical and general questions. Keep responses under 200 words unless more detail is specifically requested.';
+
 // Function to call OpenAI API
-async function callOpenAI(message: string): Promise<string> {
+async function callOpenAI(message: string, systemPrompt: string = GENERAL_SYSTEM_PROMPT): Promise<string | null> {
+  if (!process.env.OPENAI_API_KEY) {
+    console.error('OPENAI_API_KEY is not set (add it in .env.local locally, or in Vercel > Settings > Environment Variables)');
+    return null;
+  }
   try {
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
@@ -154,7 +189,7 @@ async function callOpenAI(message: string): Promise<string> {
         messages: [
           {
             role: 'system',
-            content: 'You are a helpful AI assistant. Provide clear, concise, and accurate responses to technical and general questions. Keep responses under 200 words unless more detail is specifically requested.'
+            content: systemPrompt
           },
           {
             role: 'user',
@@ -167,20 +202,27 @@ async function callOpenAI(message: string): Promise<string> {
     });
 
     if (!response.ok) {
-      throw new Error(`OpenAI API error: ${response.status}`);
+      throw new Error(`OpenAI API error: ${response.status} ${(await response.text()).slice(0, 300)}`);
     }
 
     const data = await response.json();
-    return data.choices[0]?.message?.content || 'Sorry, I could not generate a response.';
+    return data.choices[0]?.message?.content || null;
   } catch (error) {
     console.error('OpenAI API error:', error);
-    return 'Sorry, I am having trouble connecting to my AI service right now. Please try again later.';
+    return null;
   }
 }
 
 export async function POST(request: NextRequest) {
   try {
-    const { message, context } = await request.json();
+    let body: { message?: unknown; context?: unknown };
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: 'Request body must be valid JSON' }, { status: 400 });
+    }
+    const message = typeof body?.message === 'string' ? body.message.trim().slice(0, 2000) : '';
+    const context = typeof body?.context === 'string' ? body.context : 'general';
 
     if (!message) {
       return NextResponse.json({ error: 'Message is required' }, { status: 400 });
@@ -460,7 +502,7 @@ export async function POST(request: NextRequest) {
                 </div>
               </div>
             `;
-          } else if (lowerMessage.includes('about') || lowerMessage.includes('yourself') || lowerMessage.includes('who') || lowerMessage.includes('tell me')) {
+          } else if (/about (yourself|you\b|vivek)|who are you|who is vivek|introduce yourself/.test(lowerMessage)) {
             response = `
               <div class="rounded-xl bg-white/80 shadow p-4 flex flex-col gap-2">
                 <div class="font-semibold text-lg flex items-center gap-2">
@@ -481,7 +523,7 @@ export async function POST(request: NextRequest) {
                 </div>
               </div>
             `;
-          } else if (lowerMessage.includes('education') || lowerMessage.includes('study') || lowerMessage.includes('university') || lowerMessage.includes('college') || lowerMessage.includes('degree') || lowerMessage.includes('ug') || lowerMessage.includes('undergraduate')) {
+          } else if (/education|\bstudy|university|college|degree|\bug\b|undergrad|masters?\b/.test(lowerMessage)) {
             response = `
               <div class="rounded-xl bg-white/80 shadow p-4 flex flex-col gap-2">
                 <div class="font-semibold text-lg flex items-center gap-2">
@@ -500,7 +542,7 @@ export async function POST(request: NextRequest) {
                 </div>
               </div>
             `;
-          } else if (lowerMessage.includes('experience') || lowerMessage.includes('work') || lowerMessage.includes('job') || lowerMessage.includes('career')) {
+          } else if (/experience|work history|career|where (have|did) you work|previous (job|role)/.test(lowerMessage)) {
             response = `
               <div class="rounded-xl bg-white/80 shadow p-4 flex flex-col gap-2">
                 <div class="font-semibold text-lg flex items-center gap-2">
@@ -527,11 +569,18 @@ export async function POST(request: NextRequest) {
           }
           break;
       }
+
+      // No card matched: let OpenAI answer from Vivek's profile, keeping the canned reply if it fails
+      if (PERSONAL_FALLBACKS.includes(response)) {
+        const answer = await callOpenAI(message, PROFILE_SYSTEM_PROMPT);
+        // AI text is shown as a trusted 'Vivek' reply, so strip anything HTML-like
+        if (answer) response = answer.replace(/</g, '‹').replace(/>/g, '›');
+      }
     } else {
       // This is a general/technical question, use OpenAI
       console.log('General/technical question detected, using OpenAI');
       source = 'openai';
-      response = await callOpenAI(message);
+      response = (await callOpenAI(message)) ?? AI_UNAVAILABLE;
     }
 
     console.log('API response:', { response, source, image });

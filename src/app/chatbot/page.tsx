@@ -279,7 +279,10 @@ function ChatbotContent() {
     const messageContent = message.message || message.text || "";
     console.log('Message content:', messageContent);
     
-    if (messageContent.includes('<div') || messageContent.includes('<span') || messageContent.includes('<a')) {
+    // Only the site's own cards (bot + source "custom") may render as HTML.
+    // User text and OpenAI replies are always plain text, so crafted links can't inject code.
+    const isTrustedHtml = message.sender === "bot" && message.source === "custom";
+    if (isTrustedHtml && (messageContent.includes('<div') || messageContent.includes('<span') || messageContent.includes('<a'))) {
       console.log('Returning HTML content');
       return <div className="text-sm" dangerouslySetInnerHTML={{ __html: messageContent }} />;
     }
