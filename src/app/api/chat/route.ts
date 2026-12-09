@@ -51,12 +51,13 @@ const INDEPENDENT_STUDY_CARD = `
   </div>
 `;
 
-// SCAN Lab research outside the independent study
+// Volunteer research at the AIIRI Lab (separate from the independent study)
 const RESEARCH_CARD = `
   <div class="rounded-xl bg-white/80 border border-emerald-200 shadow p-4 flex flex-col gap-3">
     <div class="flex flex-wrap items-center gap-2">
       <span class="font-semibold text-lg">🤖 Research Experience</span>
-      <span class="bg-emerald-600 text-white rounded-full px-3 py-0.5 text-xs font-semibold">SCAN Lab · University of Florida</span>
+      <span class="bg-emerald-600 text-white rounded-full px-3 py-0.5 text-xs font-semibold">AIIRI Lab · University of Florida</span>
+      <span class="bg-white text-emerald-700 border border-emerald-300 rounded-full px-3 py-0.5 text-xs font-semibold">Volunteer</span>
     </div>
     <div class="text-gray-700 space-y-3">
       <div>
@@ -109,7 +110,7 @@ const GREETING = "Hi! I'm Vivek's chatbot. Ask about my Independent Study with D
 const HELP_TEXT = "I can help you learn about Vivek! Here are some things you can ask me about:\n\n• Independent Study with Dr. Kang\n• Skills and technologies\n• Projects and portfolio\n• Work experience and resume\n• Contact information\n• Personal background\n\nJust ask me anything!";
 
 // Clearly about Vivek's independent study, from any chat
-const INDEPENDENT_STUDY_REGEX = /(independent study|scan lab|sigray|physical ai project|research assistant|research experience|\b(your|vivek'?s|his) (research|lab|annotation|eye[- ]?tracking|tobii|x-?ray))/i;
+const INDEPENDENT_STUDY_REGEX = /(independent study|scan lab|sigray|physical ai project|aiiri|research assistant|research experience|volunteer|\b(your|vivek'?s|his) (research|lab|annotation|eye[- ]?tracking|tobii|x-?ray))/i;
 // Follow-ups that count as being about the independent study only inside the Research chat
 const RESEARCH_FOLLOWUP_REGEX = /(research|tobii|eye[- ]?track|x-?ray|annotation|\bsam ?3\b|\bvlms?\b|\bvla\b|figma|training (site|website|video)|lab|study|tell me more|more details|physical ai|robotics|zmq|whisper|asr|audio)/i;
 
@@ -164,7 +165,7 @@ Contact: email vivekc.mec@gmail.com, GitHub github.com/Vivekc815, LinkedIn linke
 Education: MS in Computer Science, University of Florida (Aug 2025 - May 2027); coursework: Machine Learning, Data Engineering, Advanced Data Structures, Data Science, Distributed Systems, Software Engineering. B.Tech in Electronics and Communication Engineering, Government Model Engineering College (APJ Abdul Kalam Kerala Technological University), 2018 - 2022.
 PAST work (ended May 2025): Software Developer at Bosch, Coimbatore, India (Aug 2022 - May 2025): FastAPI microservice resolving conflicts across concurrent multi-version configurations (80% less manual merge work); DAG-based execution scheduler in C++ for 30+ concurrent modules using topological sorting (scheduling failures reduced to 0%); LLM-driven triage agent for CI failure clusters using function calling to create tickets (20% faster escalation); modernized legacy C++ via model-based code generation with more unit tests and peer code reviews (25% less deployment effort); production engineering and incident response for cloud-hosted VW integrations with root-cause analysis (99.9% uptime, 25% fewer recurring outages).
 Independent Study with Dr. Kang (Fall 2026, University of Florida, carried out in the SCAN Lab). It is five separate pieces of work, not a single focus: (1) a human-in-the-loop training dataset pipeline for the lab's VLM/VLA research (Aug-Sep 2026): turns multi-device audio of hands-on training sessions into a structured time-segmented dataset using Whisper large-v3 transcription, speaker diarization, cross-correlation sync, speaker matching, role assignment and LLM-based verification; benchmarked 4 speech-to-text models (Whisper large-v3 WER 0.112, faster-whisper 0.205, Vosk 0.269, Wav2Vec2 0.481); low-confidence segments go to human review; 100% agreement with a manually created reference dataset; (2) learned the full Tobii Pro Lab eye-tracking workflow and proposed running SAM 3 and VLMs on recordings to identify what a person is looking at; (3) explored detection and segmentation models starting with Meta SAM 3; (4) designed a Figma prototype for an interactive training video and website for the lab's Sigray X-ray machine (modules: Machine Tour, X-ray Capabilities CT vs CL, Software & Automation, Imaging Setup), approved to be built as a static site, and produced demo videos; (5) lab data-collection support: learned the humanoid-robot dataset recording setup (Tobii glasses, microphone, DSLR, GoPro), trained other students to use it, and helped run and organize the Sigray training recordings.
-Research, SCAN Lab: Physical AI Project (Robotics) - built and tested Module 3 (Local Storage) in C++ with ZMQ session control, dual-trigger fsync durability and 1Hz telemetry; merged Module 1's integration branch and tested on real lab hardware, debugging a Unix-socket permissions issue.
+Volunteer research at the AIIRI Lab, University of Florida (separate from the independent study; NOT in the SCAN Lab): Physical AI Project (Robotics) - built and tested Module 3 (Local Storage) in C++ with ZMQ session control, dual-trigger fsync durability and 1Hz telemetry; merged Module 1's integration branch and tested on real lab hardware, debugging a Unix-socket permissions issue.
 Projects: TCP Load Balancer (C++, epoll; round-robin, least-connections, consistent hashing; 180K req/sec, p99 4.2ms at 50,000 connections). Dynamic Pricing Engine (Python, FastAPI, PostgreSQL, Redis, Kafka, XGBoost, Elasticsearch, Docker, Kubernetes/EKS; 414 req/sec, 3ms median latency). Domain-Agnostic Log Intelligence Framework (Sentence Transformers, K-Means, MCP orchestrator over 6.8M log rows; 2x root-cause accuracy, ~7x fewer tokens vs flat RAG). Talk2DB (natural language to SQL, Next.js, OpenAI). Tweet Sentiment Analyzer (Next.js, FastAPI, scikit-learn). This AI portfolio. E-Compare (React, Node.js price comparison). Blackboard (Flutter, Firebase education app).
 Skills: Python, Java, JavaScript, TypeScript, C, C++, SQL, NoSQL, HTML/CSS; FastAPI, Node.js, Angular, React, Next.js, Spring Boot, Kafka, Redis, Elasticsearch; Linux, TCP/IP networking, Git, Docker, Kubernetes, Jenkins, AWS, CI/CD, MySQL, PostgreSQL, MongoDB; LLM agents, MCP, RAG; distributed systems, load balancing, system design, root cause analysis.
 `;
@@ -328,7 +329,7 @@ export async function POST(request: NextRequest) {
                     <p><strong>Current Role:</strong> MS in CS Student at University of Florida</p>
                     <p><strong>Independent Study:</strong> with Dr. Kang, SCAN Lab, University of Florida (Fall 2026)</p>
                     <p><strong>Previous Experience:</strong> Software Developer at Bosch (Aug 2022 – May 2025)</p>
-                    <p><strong>Research:</strong> Physical AI (Robotics) project at UF's SCAN Lab</p>
+                    <p><strong>Research:</strong> Volunteer on the Physical AI (Robotics) project at UF's AIIRI Lab</p>
                     <div class="mt-3 space-y-2">
                       <p><strong>View Resume:</strong></p>
                       <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
@@ -559,7 +560,7 @@ export async function POST(request: NextRequest) {
                     <p><strong>Current Role:</strong> MS in CS Student at University of Florida</p>
                     <p><strong>Independent Study:</strong> with Dr. Kang, SCAN Lab, University of Florida (Fall 2026)</p>
                     <p><strong>Previous Experience:</strong> Software Developer at Bosch (Aug 2022 – May 2025)</p>
-                    <p><strong>Research:</strong> Physical AI (Robotics) project at UF's SCAN Lab</p>
+                    <p><strong>Research:</strong> Volunteer on the Physical AI (Robotics) project at UF's AIIRI Lab</p>
                     <p><strong>Specialties:</strong> Distributed systems, backend (FastAPI, Kafka, Redis), C++ systems, LLM agents</p>
                     <p><strong>Looking For:</strong> Summer 2027 internships and full-time roles (graduating May 2027)</p>
                   </div>
