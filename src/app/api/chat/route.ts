@@ -5,10 +5,10 @@ const INDEPENDENT_STUDY_CARD = `
   <div class="rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-400 shadow p-4 flex flex-col gap-3">
     <div class="flex flex-wrap items-center gap-2">
       <span class="font-semibold text-lg">🔬 Independent Study</span>
-      <span class="bg-emerald-600 text-white rounded-full px-3 py-0.5 text-xs font-semibold">SCAN Lab · University of Florida</span>
-      <span class="bg-white text-emerald-700 border border-emerald-300 rounded-full px-3 py-0.5 text-xs font-semibold">Fall 2026</span>
+      <span class="bg-emerald-600 text-white rounded-full px-3 py-0.5 text-xs font-semibold">with Dr. Kang</span>
+      <span class="bg-white text-emerald-700 border border-emerald-300 rounded-full px-3 py-0.5 text-xs font-semibold">Fall 2026 · SCAN Lab, UF</span>
     </div>
-    <p class="text-sm text-gray-600">Advised by Dr. Kang. Research support across vision-language AI, eye-tracking, and lab training tools.</p>
+    <p class="text-sm text-gray-600">Independent Study with Dr. Kang at the University of Florida, carried out in the SCAN Lab. Four pieces of work:</p>
     <div class="text-gray-700 space-y-3">
       <div>
         <p><strong>1. Human-in-the-Loop Data Annotation for VLM/VLA Research</strong></p>
@@ -100,9 +100,9 @@ const PERSONAL_FALLBACKS = [
 
 const AI_UNAVAILABLE = "Sorry, I am having trouble connecting to my AI service right now. Please try again later, or ask me about Vivek's Independent Study, projects, experience, or skills.";
 
-const GREETING = "Hi! I'm Vivek's chatbot. Ask about my Independent Study at UF's SCAN Lab, or about my skills, projects, experience, or contact information.";
+const GREETING = "Hi! I'm Vivek's chatbot. Ask about my Independent Study with Dr. Kang, or about my skills, projects, experience, or contact information.";
 
-const HELP_TEXT = "I can help you learn about Vivek! Here are some things you can ask me about:\n\n• Independent Study at UF's SCAN Lab\n• Skills and technologies\n• Projects and portfolio\n• Work experience and resume\n• Contact information\n• Personal background\n\nJust ask me anything!";
+const HELP_TEXT = "I can help you learn about Vivek! Here are some things you can ask me about:\n\n• Independent Study with Dr. Kang\n• Skills and technologies\n• Projects and portfolio\n• Work experience and resume\n• Contact information\n• Personal background\n\nJust ask me anything!";
 
 // Clearly about Vivek's independent study, from any chat
 const INDEPENDENT_STUDY_REGEX = /(independent study|scan lab|sigray|physical ai project|research assistant|research experience|\b(your|vivek'?s|his) (research|lab|annotation|eye[- ]?tracking|tobii|x-?ray))/i;
@@ -155,16 +155,17 @@ function isPersonalQuestion(message: string): boolean {
 const VIVEK_PROFILE = `
 Name: Vivek Chenganassery. From Kerala, India; now in Gainesville, Florida. Speaks English, Malayalam, Hindi. National-level badminton player.
 Availability: open to Summer 2027 internships and full-time roles starting after graduating in May 2027.
+CURRENT STATUS (Fall 2026): full-time MS in Computer Science student at the University of Florida, graduating May 2027. Currently doing an Independent Study with Dr. Kang, carried out in the SCAN Lab. Not currently employed; the Bosch job ended in May 2025.
 Contact: email vivekc.mec@gmail.com, GitHub github.com/Vivekc815, LinkedIn linkedin.com/in/vivek-c-465473185.
 Education: MS in Computer Science, University of Florida (Aug 2025 - May 2027); coursework: Machine Learning, Data Engineering, Advanced Data Structures, Data Science, Distributed Systems, Software Engineering. B.Tech in Electronics and Communication Engineering, Government Model Engineering College (APJ Abdul Kalam Kerala Technological University), 2018 - 2022.
-Work: Software Developer at Bosch, Coimbatore, India (Aug 2022 - May 2025): FastAPI microservice resolving conflicts across concurrent multi-version configurations (80% less manual merge work); DAG-based execution scheduler in C++ for 30+ concurrent modules using topological sorting (scheduling failures reduced to 0%); LLM-driven triage agent for CI failure clusters using function calling to create tickets (20% faster escalation); modernized legacy C++ via model-based code generation with more unit tests and peer code reviews (25% less deployment effort); production engineering and incident response for cloud-hosted VW integrations with root-cause analysis (99.9% uptime, 25% fewer recurring outages).
-Independent Study, SCAN Lab, University of Florida (Fall 2026), advised by Dr. Kang: human-in-the-loop data annotation for VLM/VLA research with the agentic AI sub-team; learned the full Tobii Pro Lab eye-tracking workflow and proposed running SAM 3 and VLMs on recordings to identify what a person is looking at; explored detection and segmentation models starting with Meta SAM 3; designed a Figma prototype for an interactive training video and website for the lab's Sigray X-ray machine (modules: Machine Tour, X-ray Capabilities CT vs CL, Software & Automation, Imaging Setup), approved to be built as a static site, and produced demo videos.
+PAST work (ended May 2025): Software Developer at Bosch, Coimbatore, India (Aug 2022 - May 2025): FastAPI microservice resolving conflicts across concurrent multi-version configurations (80% less manual merge work); DAG-based execution scheduler in C++ for 30+ concurrent modules using topological sorting (scheduling failures reduced to 0%); LLM-driven triage agent for CI failure clusters using function calling to create tickets (20% faster escalation); modernized legacy C++ via model-based code generation with more unit tests and peer code reviews (25% less deployment effort); production engineering and incident response for cloud-hosted VW integrations with root-cause analysis (99.9% uptime, 25% fewer recurring outages).
+Independent Study with Dr. Kang (Fall 2026, University of Florida, carried out in the SCAN Lab). It is four separate pieces of work, not a single focus: (1) human-in-the-loop data annotation for VLM/VLA research with the agentic AI sub-team; (2) learned the full Tobii Pro Lab eye-tracking workflow and proposed running SAM 3 and VLMs on recordings to identify what a person is looking at; (3) explored detection and segmentation models starting with Meta SAM 3; (4) designed a Figma prototype for an interactive training video and website for the lab's Sigray X-ray machine (modules: Machine Tour, X-ray Capabilities CT vs CL, Software & Automation, Imaging Setup), approved to be built as a static site, and produced demo videos.
 Research, SCAN Lab: Physical AI Project (Robotics) - built and tested Module 3 (Local Storage) in C++ with ZMQ session control, dual-trigger fsync durability and 1Hz telemetry; merged Module 1's integration branch and tested on real lab hardware, debugging a Unix-socket permissions issue. Graduate Research Assistant - audio-to-structured-data ML pipeline (Whisper transcription, diarization, LLM-based verification) with 100% factual accuracy; benchmarked 4 ASR models; human-in-the-loop review for low-confidence outputs.
 Projects: TCP Load Balancer (C++, epoll; round-robin, least-connections, consistent hashing; 180K req/sec, p99 4.2ms at 50,000 connections). Dynamic Pricing Engine (Python, FastAPI, PostgreSQL, Redis, Kafka, XGBoost, Elasticsearch, Docker, Kubernetes/EKS; 414 req/sec, 3ms median latency). Domain-Agnostic Log Intelligence Framework (Sentence Transformers, K-Means, MCP orchestrator over 6.8M log rows; 2x root-cause accuracy, ~7x fewer tokens vs flat RAG). Talk2DB (natural language to SQL, Next.js, OpenAI). Tweet Sentiment Analyzer (Next.js, FastAPI, scikit-learn). This AI portfolio. E-Compare (React, Node.js price comparison). Blackboard (Flutter, Firebase education app).
 Skills: Python, Java, JavaScript, TypeScript, C, C++, SQL, NoSQL, HTML/CSS; FastAPI, Node.js, Angular, React, Next.js, Spring Boot, Kafka, Redis, Elasticsearch; Linux, TCP/IP networking, Git, Docker, Kubernetes, Jenkins, AWS, CI/CD, MySQL, PostgreSQL, MongoDB; LLM agents, MCP, RAG; distributed systems, load balancing, system design, root cause analysis.
 `;
 
-const PROFILE_SYSTEM_PROMPT = `You are the chatbot on Vivek Chenganassery's portfolio website, speaking for Vivek in the first person ("I", "my"). Answer the visitor's question using ONLY the profile below. If the profile does not cover it, say you don't have that detail and suggest emailing vivekc.mec@gmail.com. Never invent facts, numbers, grades, or employers. Keep answers friendly and under 120 words. Plain text only, no markdown.
+const PROFILE_SYSTEM_PROMPT = `You are the chatbot on Vivek Chenganassery's portfolio website, speaking for Vivek in the first person ("I", "my"). Answer the visitor's question using ONLY the profile below. Use past tense for past roles and present tense only for CURRENT STATUS. When mentioning the independent study, call it an "independent study with Dr. Kang" and, if describing it, mention all four pieces of work briefly instead of picking one as the focus. If the profile does not cover it, say you don't have that detail and suggest emailing vivekc.mec@gmail.com. Never invent facts, numbers, grades, or employers. Keep answers friendly and under 120 words. Plain text only, no markdown.
 
 PROFILE:
 ${VIVEK_PROFILE}`;
@@ -321,7 +322,7 @@ export async function POST(request: NextRequest) {
                   <div class="text-gray-700 flex-1">
                     <p><strong>Education:</strong> MS in Computer Science, University of Florida (Aug 2025 – May 2027); B.Tech in Electronics and Communication Engineering, APJ Abdul Kalam Kerala Technological University (2018 – 2022)</p>
                     <p><strong>Current Role:</strong> MS in CS Student at University of Florida</p>
-                    <p><strong>Independent Study:</strong> SCAN Lab, University of Florida (Fall 2026)</p>
+                    <p><strong>Independent Study:</strong> with Dr. Kang, SCAN Lab, University of Florida (Fall 2026)</p>
                     <p><strong>Previous Experience:</strong> Software Developer at Bosch (Aug 2022 – May 2025)</p>
                     <p><strong>Research:</strong> Graduate Research Assistant and Physical AI (Robotics) project at UF's SCAN Lab</p>
                     <div class="mt-3 space-y-2">
@@ -452,7 +453,7 @@ export async function POST(request: NextRequest) {
                     <p>Hi! I'm Vivek, a passionate Computer Science student and developer from Kerala, India.</p>
                     <p><strong>Education:</strong> B.Tech in Electronics and Communication Engineering and MS in CS student at University of Florida, Expected 2027</p>
                     <p><strong>Interests:</strong> Distributed Systems, Backend Engineering, AI/ML, Robotics</p>
-                    <p><strong>Currently:</strong> Independent Study at UF's SCAN Lab (vision-language AI, eye-tracking, lab training tools) and building side projects</p>
+                    <p><strong>Currently:</strong> MS CS student at UF doing an Independent Study with Dr. Kang (SCAN Lab), and building side projects</p>
                     <p><strong>Experience:</strong> Software Developer at Bosch for nearly 3 years (Aug 2022 – May 2025), complemented by years of consistent hands-on work in personal projects and competitive coding.</p>
                     <p><strong>Goal:</strong> To create impactful software solutions and contribute to the tech community</p>
                     <p><strong>Languages:</strong> English, Malayalam, Hindi</p>
@@ -514,7 +515,7 @@ export async function POST(request: NextRequest) {
                     <p>Hi! I'm Vivek, a passionate Computer Science student and developer from Kerala, India.</p>
                     <p><strong>Education:</strong> B.Tech in Electronics and Communication Engineering and MS in CS student at University of Florida, Expected 2027</p>
                     <p><strong>Interests:</strong> Distributed Systems, Backend Engineering, AI/ML, Robotics</p>
-                    <p><strong>Currently:</strong> Independent Study at UF's SCAN Lab (vision-language AI, eye-tracking, lab training tools) and building side projects</p>
+                    <p><strong>Currently:</strong> MS CS student at UF doing an Independent Study with Dr. Kang (SCAN Lab), and building side projects</p>
                     <p><strong>Experience:</strong> Software Developer at Bosch for nearly 3 years (Aug 2022 – May 2025), complemented by years of consistent hands-on work in personal projects and competitive coding.</p>
                     <p><strong>Goal:</strong> To create impactful software solutions and contribute to the tech community</p>
                     <p><strong>Languages:</strong> English, Malayalam, Hindi</p>
@@ -552,7 +553,7 @@ export async function POST(request: NextRequest) {
                   <img src="/vivek.jpg" alt="Vivek's Photo" class="w-24 h-24 rounded-full object-cover border-2 border-green-400 shadow-md" />
                   <div class="text-gray-700 flex-1">
                     <p><strong>Current Role:</strong> MS in CS Student at University of Florida</p>
-                    <p><strong>Independent Study:</strong> SCAN Lab, University of Florida (Fall 2026)</p>
+                    <p><strong>Independent Study:</strong> with Dr. Kang, SCAN Lab, University of Florida (Fall 2026)</p>
                     <p><strong>Previous Experience:</strong> Software Developer at Bosch (Aug 2022 – May 2025)</p>
                     <p><strong>Research:</strong> Graduate Research Assistant and Physical AI (Robotics) project at UF's SCAN Lab</p>
                     <p><strong>Specialties:</strong> Distributed systems, backend (FastAPI, Kafka, Redis), C++ systems, LLM agents</p>

@@ -180,7 +180,7 @@ export default function Home() {
             className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-emerald-300 shadow hover:shadow-md hover:bg-emerald-50 transition-all text-xs sm:text-sm font-semibold text-emerald-800"
           >
             <FlaskConical className="w-4 h-4 text-emerald-600" />
-            Independent Study · SCAN Lab, UF
+            Independent Study with Dr. Kang
           </button>
         </motion.div>
         <motion.div 

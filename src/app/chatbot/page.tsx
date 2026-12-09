@@ -47,7 +47,7 @@ const chatContexts: Record<string, ChatContext> = {
   research: {
     type: "research",
     title: "Independent Study",
-    description: "Vivek's Independent Study at UF's SCAN Lab",
+    description: "Vivek's Independent Study with Dr. Kang (SCAN Lab, UF)",
     icon: FlaskConical,
   },
   projects: {
