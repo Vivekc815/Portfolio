@@ -1,296 +1,282 @@
 "use client";
 import Image from "next/image";
-import { Github, Linkedin, FileText, User, Briefcase, Code2, Mail, FlaskConical } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-// Remove Particles import and usage
-// import Particles from "react-tsparticles";
-// import { loadFull } from "tsparticles";
-// Remove VantaNetBackground import
-// import VantaNetBackground from "./VantaNetBackground";
+import {
+  Github, Linkedin, FileText, Mail, Sparkles, ArrowRight, ExternalLink,
+  Briefcase, FlaskConical, Code2, GraduationCap, Send, Menu, X,
+} from "lucide-react";
+import {
+  links, hero, experience, independentStudy, volunteerResearch,
+  projects, skills, education, type Role,
+} from "./data/profile";
 
-const navButtons = [
-  { label: "Me", icon: User, href: "#me" },
-  { label: "Resume", icon: FileText, href: "#resume" },
-  { label: "Research", icon: FlaskConical, href: "#research" },
-  { label: "Projects", icon: Briefcase, href: "#projects" },
-  { label: "Skills", icon: Code2, href: "#skills" },
-  { label: "Contact", icon: Mail, href: "#contact" },
+const nav = [
+  { label: "Experience", href: "#experience" },
+  { label: "Research", href: "#research" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
 ];
 
+const fadeUp = {
+  initial: { opacity: 0, y: 16 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 0.4 },
+};
+
+function Tag({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-medium text-emerald-800">
+      {children}
+    </span>
+  );
+}
+
+function SectionTitle({ icon: Icon, title, id }: { icon: React.ElementType; title: string; id: string }) {
+  return (
+    <h2 id={id} className="scroll-mt-24 flex items-center gap-2 text-2xl sm:text-3xl font-bold text-gray-900 mb-6">
+      <Icon className="w-6 h-6 text-emerald-600" aria-hidden />
+      {title}
+    </h2>
+  );
+}
+
+function RoleCard({ role, accent = "emerald" }: { role: Role; accent?: "emerald" | "sky" }) {
+  const border = accent === "sky" ? "border-l-sky-500" : "border-l-emerald-500";
+  return (
+    <motion.article {...fadeUp} className={`rounded-2xl bg-white shadow-sm border border-gray-100 border-l-4 ${border} p-5 sm:p-6`}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 className="text-lg font-semibold text-gray-900">
+          {role.title}
+          {role.badge && (
+            <span className="ml-2 align-middle rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-600">{role.badge}</span>
+          )}
+        </h3>
+        <span className="text-sm text-gray-500">{role.dates}</span>
+      </div>
+      <p className="text-sm font-medium text-emerald-700">{role.org} · {role.place}</p>
+      <ul className="mt-3 list-disc pl-5 space-y-1.5 text-sm text-gray-700">
+        {role.bullets.map((b) => <li key={b}>{b}</li>)}
+      </ul>
+      <div className="mt-3 flex flex-wrap gap-1.5">{role.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
+    </motion.article>
+  );
+}
+
 export default function Home() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isSearching, setIsSearching] = useState(false);
-  const [showInternModal, setShowInternModal] = useState(false);
+  const [query, setQuery] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  // Wave animation background effect
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    canvas.width = width;
-    canvas.height = height;
-    
-    let time = 0;
-    const waves = [
-      { amplitude: 30, frequency: 0.02, speed: 0.5, color: 'rgba(34, 197, 94, 0.1)' },
-      { amplitude: 20, frequency: 0.015, speed: 0.3, color: 'rgba(22, 163, 74, 0.08)' },
-      { amplitude: 25, frequency: 0.025, speed: 0.4, color: 'rgba(21, 128, 61, 0.06)' }
-    ];
-
-    function drawWaves() {
-      ctx!.clearRect(0, 0, width, height);
-      
-      waves.forEach((wave, index) => {
-        ctx!.beginPath();
-        ctx!.moveTo(0, height);
-        
-        for (let x = 0; x <= width; x += 2) {
-          const y = height * 0.7 + 
-                   Math.sin(x * wave.frequency + time * wave.speed) * wave.amplitude +
-                   Math.sin(x * wave.frequency * 0.5 + time * wave.speed * 0.7) * wave.amplitude * 0.5;
-          ctx!.lineTo(x, y);
-        }
-        
-        ctx!.lineTo(width, height);
-        ctx!.closePath();
-        
-        const gradient = ctx!.createLinearGradient(0, height * 0.7, 0, height);
-        gradient.addColorStop(0, wave.color);
-        gradient.addColorStop(1, 'rgba(34, 197, 94, 0.02)');
-        
-        ctx!.fillStyle = gradient;
-        ctx!.fill();
-      });
-      
-      time += 0.02;
-    }
-
-    function animate() {
-      drawWaves();
-      requestAnimationFrame(animate);
-    }
-
-    function handleResize() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      if (canvas) {
-        canvas.width = width;
-        canvas.height = height;
-      }
-    }
-
-    window.addEventListener("resize", handleResize);
-    animate();
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  // Add particlesInit for tsparticles
-  // const particlesInit = async (main: any) => {
-  //   await loadFull(main);
-  // };
-
-  const handleSearch = (e: React.FormEvent) => {
+  const askAI = (e: React.FormEvent) => {
     e.preventDefault();
-    if (searchQuery.trim()) {
-      setIsSearching(true);
-      // Navigate to chatbot with the search query
-      const url = `/chatbot?context=general&query=${encodeURIComponent(searchQuery.trim())}`;
-      window.location.href = url;
-    }
-  };
-
-  const handleNavClick = (href: string) => {
-    // Extract context from href and navigate to chatbot
-    const context = href.replace('#', '');
-    
-    // Add specific queries for different contexts
-    let query = '';
-    if (context === 'contact') {
-      query = 'How can I contact you?';
-    } else if (context === 'skills') {
-      query = 'What are your skills?';
-    } else if (context === 'me') {
-      query = 'Tell me about yourself';
-    } else if (context === 'resume') {
-      query = 'Tell me about your experience';
-    } else if (context === 'research') {
-      query = 'Tell me about your independent study';
-    } else if (context === 'projects') {
-      query = 'What projects have you worked on?';
-    }
-    
-    const url = `/chatbot?context=${context}${query ? `&query=${encodeURIComponent(query)}` : ''}`;
-    window.location.href = url;
+    const q = query.trim();
+    if (!q) return;
+    window.location.href = `/chatbot?context=general&query=${encodeURIComponent(q)}`;
   };
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
-      {/* Wave animation background */}
-      <canvas ref={canvasRef} className="fixed inset-0 w-full h-full z-0 pointer-events-none" />
-      
-      {/* Fixed top-right social icons */}
-      <div className="fixed top-6 right-6 z-30 flex gap-4 items-center">
-        <a href="https://github.com/Vivekc815" target="_blank" rel="noopener noreferrer" 
-           className="p-3 rounded-full bg-white/80 backdrop-blur-md border border-white/40 shadow-lg hover:shadow-xl hover:scale-110 hover:bg-green-100 hover:text-green-700 transition-all duration-300">
-          <Github className="w-6 h-6 text-gray-700 group-hover:text-green-700 transition-colors" />
-        </a>
-        <a href="https://www.linkedin.com/in/vivek-c-465473185/" target="_blank" rel="noopener noreferrer" 
-           className="p-3 rounded-full bg-white/80 backdrop-blur-md border border-white/40 shadow-lg hover:shadow-xl hover:scale-110 hover:bg-green-100 hover:text-green-700 transition-all duration-300">
-          <Linkedin className="w-6 h-6 text-gray-700 group-hover:text-green-700 transition-colors" />
-        </a>
-        <a href="/Vivek_Chenganassery_Resume.pdf" download 
-           className="p-3 rounded-full bg-white/80 backdrop-blur-md border border-white/40 shadow-lg hover:shadow-xl hover:scale-110 hover:bg-green-100 hover:text-green-700 transition-all duration-300">
-          <FileText className="w-6 h-6 text-gray-700 group-hover:text-green-700 transition-colors" />
-          </a>
-        </div>
-
-      {/* Main content */}
-      <main className="relative z-10 flex flex-col items-center justify-center w-full max-w-2xl mx-auto px-2 sm:px-4 pt-10 sm:pt-24 pb-6 sm:pb-12">
-        <motion.div 
-          initial={{ scale: 0.8, opacity: 0 }} 
-          animate={{ scale: 1, opacity: 1 }} 
-          transition={{ type: "spring", stiffness: 120, damping: 12 }} 
-          className="flex flex-col items-center gap-4"
-        >
-          {/* Add the floating button near the avatar - Updated for Vercel deployment */}
-          <div className="relative">
-            <div className="rounded-full shadow-2xl shadow-green-200/30 bg-white/80 backdrop-blur-lg p-1 sm:p-2 mb-2">
-              <Image src="/AppleMemojis1.jpg" alt="Memoji Avatar" width={120} height={120} className="rounded-full object-cover border-4 border-green-400 sm:w-[160px] sm:h-[160px] w-[100px] h-[100px]" priority />
-            </div>
-            <button
-              onClick={() => setShowInternModal(true)}
-              className="absolute left-1/2 -bottom-4 -translate-x-1/2 px-3 sm:px-5 py-2 bg-green-600 text-white rounded-full shadow-lg border-2 border-white/80 hover:bg-green-700 transition-all text-xs sm:text-sm font-semibold z-10 whitespace-nowrap"
-              style={{ minWidth: 120 }}
-            >
-              🟢 Open to Work
-            </button>
+    <div className="min-h-screen bg-gradient-to-b from-emerald-50/70 via-white to-white text-gray-900">
+      {/* Top navigation */}
+      <header className="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-gray-100">
+        <nav className="mx-auto max-w-5xl px-4 sm:px-6 h-16 flex items-center justify-between" aria-label="Main">
+          <a href="#top" className="font-bold text-gray-900">Vivek Chenganassery</a>
+          <div className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
+            {nav.map((n) => <a key={n.href} href={n.href} className="hover:text-emerald-700">{n.label}</a>)}
+            <a href={links.resume} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-700">Resume</a>
+            <Link href="/chatbot" className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-1.5 text-white hover:bg-emerald-700">
+              <Sparkles className="w-4 h-4" aria-hidden /> Ask my AI
+            </Link>
           </div>
-          <h2 className="text-lg sm:text-2xl md:text-3xl font-semibold text-gray-800 text-center">Hey, I'm Vivek</h2>
-          <p className="text-base sm:text-xl md:text-2xl font-bold text-emerald-700 text-center max-w-xs sm:max-w-md font-[var(--font-montserrat)] mt-2">
-            Computer Science student at University of Florida
-          </p>
-          <button
-            onClick={() => handleNavClick('#research')}
-            className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-emerald-300 shadow hover:shadow-md hover:bg-emerald-50 transition-all text-xs sm:text-sm font-semibold text-emerald-800"
-          >
-            <FlaskConical className="w-4 h-4 text-emerald-600" />
-            Independent Study with Dr. Kang
+          <button className="md:hidden p-2" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen}>
+            {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
-        </motion.div>
-        <motion.div 
-          initial={{ opacity: 0, y: 10 }} 
-          animate={{ opacity: 1, y: 0 }} 
-          transition={{ delay: 1, type: "spring", stiffness: 80 }}
-          className="flex flex-col items-center mt-4 sm:mt-8"
-        >
-          <span className="text-gray-700 text-xs sm:text-sm mb-1 font-semibold">Scroll down</span>
-          <span className="animate-bounce text-2xl sm:text-3xl text-gray-800">↓</span>
-        </motion.div>
-        <div className="w-full overflow-hidden -mb-2">
-          <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-8 sm:h-12">
-            <path fill="#d1fae5" fillOpacity="1" d="M0,32L60,37.3C120,43,240,53,360,58.7C480,64,600,64,720,58.7C840,53,960,43,1080,42.7C1200,43,1320,53,1380,58.7L1440,64L1440,80L1380,80C1320,80,1200,80,1080,80C960,80,840,80,720,80C600,80,480,80,360,80C240,80,120,80,60,80L0,80Z" />
-          </svg>
-        </div>
-        <motion.h1 
-          initial={{ y: 40, opacity: 0 }} 
-          animate={{ y: 0, opacity: 1 }} 
-          transition={{ delay: 0.2, type: "spring", stiffness: 100 }} 
-          className="mt-4 sm:mt-8 text-3xl sm:text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 drop-shadow-lg text-center"
-        >
-          AI Portfolio
-        </motion.h1>
-        <motion.form 
-          initial={{ y: 30, opacity: 0 }} 
-          animate={{ y: 0, opacity: 1 }} 
-          transition={{ delay: 0.4, type: "spring", stiffness: 100 }} 
-          onSubmit={handleSearch}
-          className="w-full flex justify-center mt-4 sm:mt-8"
-        >
-          <div className="relative w-full max-w-xs sm:max-w-md">
-            <input 
-              type="text" 
-              placeholder="Ask me anything..." 
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-4 sm:px-6 py-3 sm:py-4 rounded-2xl bg-white/90 backdrop-blur-md border border-white/70 shadow-lg focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent text-gray-900 placeholder:text-gray-800 text-sm sm:text-base md:text-lg"
-            />
-            {isSearching && (
-              <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
-                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-green-600"></div>
-              </div>
-            )}
+        </nav>
+        {menuOpen && (
+          <div className="md:hidden border-t border-gray-100 bg-white px-4 py-3 flex flex-col gap-3 text-sm font-medium">
+            {nav.map((n) => <a key={n.href} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}</a>)}
+            <a href={links.resume} target="_blank" rel="noopener noreferrer">Resume</a>
+            <Link href="/chatbot" className="text-emerald-700">Ask my AI</Link>
           </div>
-        </motion.form>
-        <motion.div 
-          initial={{ y: 30, opacity: 0 }} 
-          animate={{ y: 0, opacity: 1 }} 
-          transition={{ delay: 0.6, type: "spring", stiffness: 100 }} 
-          className="flex flex-wrap justify-center gap-2 sm:gap-4 mt-6 sm:mt-10 w-full"
-        >
-          {navButtons.map(({ label, icon: Icon, href }) => (
-            <button 
-              key={label} 
-              onClick={() => handleNavClick(href)}
-              className="flex flex-col items-center justify-center gap-1 sm:gap-2 px-3 sm:px-6 py-2 sm:py-4 rounded-2xl bg-white/70 backdrop-blur-md border border-white/50 shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 min-w-[70px] sm:min-w-[90px] max-w-[100px] sm:max-w-[120px] group"
-            >
-              <Icon className="w-5 h-5 sm:w-7 sm:h-7 text-green-600 group-hover:text-green-700 transition-colors" />
-              <span className="text-xs sm:text-base font-semibold text-gray-700 group-hover:text-gray-800 transition-colors">{label}</span>
-            </button>
-          ))}
-        </motion.div>
-      </main>
+        )}
+      </header>
 
-      {/* Modal for Open to Internships */}
-      {showInternModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-          <div className="bg-white/90 rounded-3xl shadow-2xl border border-green-200 max-w-md w-full p-8 relative flex flex-col items-center">
-            <button
-              onClick={() => setShowInternModal(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-green-600 text-2xl font-bold"
-              aria-label="Close"
-            >
-              ×
-            </button>
-                          <Image src="/AppleMemojis1.jpg" alt="Memoji Avatar" width={90} height={90} className="rounded-full border-4 border-green-400 shadow mb-3" />
-            <h3 className="text-2xl font-bold text-gray-800 mb-1">Vivek C</h3>
-            <div className="text-green-700 font-semibold mb-2 text-center">Open to Summer 2027 Internships &amp; Full-Time Roles</div>
-            <p className="text-gray-700 text-center mb-4">MS CS student at UF (graduating May 2027) and former Software Developer at Bosch. I build distributed systems, backend services, and AI tooling, and do research at UF's SCAN Lab. National-level badminton player.</p>
-            <div className="flex flex-wrap gap-2 justify-center mb-4">
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Python</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">C++</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Java</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">FastAPI</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Kafka</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Redis</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Docker</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Kubernetes</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">AWS</span>
-              <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">LLM Agents</span>
-            </div>
-            <div className="flex flex-col items-center gap-2">
-              <a href="mailto:vivekc.mec@gmail.com" className="text-green-700 font-medium hover:underline">vivekc.mec@gmail.com</a>
-              <a href="https://www.linkedin.com/in/vivek-c-465473185/" target="_blank" rel="noopener noreferrer" className="text-green-700 font-medium hover:underline flex items-center gap-1">
-                <Linkedin className="w-4 h-4" /> LinkedIn
+      <main id="top" className="mx-auto max-w-5xl px-4 sm:px-6">
+        {/* Hero */}
+        <section className="pt-10 sm:pt-16 pb-12 grid md:grid-cols-[1fr_auto] gap-8 items-center">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs sm:text-sm font-semibold text-emerald-800">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden /> {hero.availability}
+            </p>
+            <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight">
+              Hi, I&apos;m <span className="text-emerald-600">Vivek</span>
+            </h1>
+            <p className="mt-2 text-lg sm:text-xl font-semibold text-gray-700">{hero.title}</p>
+            <p className="mt-4 max-w-2xl text-gray-600 leading-relaxed">{hero.summary}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={links.resume} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-emerald-700">
+                <FileText className="w-4 h-4" aria-hidden /> Resume
+              </a>
+              <a href={links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold hover:border-emerald-400">
+                <Github className="w-4 h-4" aria-hidden /> GitHub
+              </a>
+              <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold hover:border-emerald-400">
+                <Linkedin className="w-4 h-4" aria-hidden /> LinkedIn
+              </a>
+              <a href={`mailto:${links.email}`} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold hover:border-emerald-400">
+                <Mail className="w-4 h-4" aria-hidden /> Email
               </a>
             </div>
-            <a
-              href="/Vivek_Chenganassery_Resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-              className="mt-5 inline-block px-6 py-3 bg-gradient-to-r from-green-600 via-emerald-500 to-teal-500 text-white font-semibold rounded-full shadow-lg hover:scale-105 hover:shadow-xl transition-all text-base"
-              download
-            >
-              <FileText className="inline-block w-5 h-5 mr-2 -mt-1" /> My Latest Resume
-            </a>
           </div>
-        </div>
-      )}
+          <div className="hidden md:block">
+            <Image src="/AppleMemojis1.jpg" alt="Vivek's memoji avatar" width={190} height={190} priority className="rounded-full border-4 border-emerald-400 shadow-lg bg-white" />
+          </div>
+
+          {/* Highlights */}
+          <div className="md:col-span-2 grid grid-cols-3 gap-2 sm:gap-3">
+            {hero.highlights.map((h) => (
+              <div key={h.label} className="rounded-2xl bg-white border border-gray-100 shadow-sm p-3 sm:p-4">
+                <div className="text-xl sm:text-2xl font-extrabold text-emerald-600">{h.value}</div>
+                <div className="text-xs sm:text-sm text-gray-600 leading-snug">{h.label}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Ask the AI (optional) */}
+          <form onSubmit={askAI} className="md:col-span-2 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3 sm:p-4 flex flex-col sm:flex-row gap-2 sm:items-center">
+            <label htmlFor="ask" className="flex items-center gap-2 text-sm font-semibold text-emerald-900 sm:w-56 shrink-0">
+              <Sparkles className="w-4 h-4 text-emerald-600" aria-hidden /> Have a specific question?
+            </label>
+            <input
+              id="ask"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Ask my AI assistant, e.g. “What did you build at Bosch?”"
+              className="flex-1 rounded-xl border border-white bg-white px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            />
+            <button type="submit" disabled={!query.trim()} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50 hover:bg-emerald-700">
+              Ask <Send className="w-4 h-4" aria-hidden />
+            </button>
+          </form>
+        </section>
+
+        {/* Experience */}
+        <section className="py-10">
+          <SectionTitle icon={Briefcase} title="Experience" id="experience" />
+          <div className="space-y-4">
+            {experience.map((r, i) => <RoleCard key={r.title} role={r} accent={i === 0 ? "sky" : "emerald"} />)}
+          </div>
+        </section>
+
+        {/* Research */}
+        <section className="py-10">
+          <SectionTitle icon={FlaskConical} title="Research" id="research" />
+          <motion.article {...fadeUp} className="rounded-2xl bg-white shadow-sm border-2 border-emerald-300 p-5 sm:p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 className="text-lg font-semibold">🔬 {independentStudy.title}</h3>
+              <span className="text-sm text-gray-500">{independentStudy.dates}</span>
+            </div>
+            <p className="text-sm font-medium text-emerald-700">{independentStudy.org}</p>
+            <div className="mt-4 grid sm:grid-cols-2 gap-3">
+              {independentStudy.items.map((it, i) => (
+                <div key={it.name} className="rounded-xl bg-emerald-50/50 border border-emerald-100 p-4">
+                  <h4 className="font-semibold text-gray-900 text-sm">{i + 1}. {it.name}</h4>
+                  <p className="mt-1.5 text-sm text-gray-700 leading-relaxed">{it.text}</p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">{it.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
+                </div>
+              ))}
+            </div>
+            <a href={links.independentStudyRepo} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:underline">
+              Full write-up, lessons and mistakes on GitHub <ArrowRight className="w-4 h-4" aria-hidden />
+            </a>
+          </motion.article>
+          <div className="mt-4">
+            <RoleCard role={volunteerResearch} />
+          </div>
+        </section>
+
+        {/* Projects */}
+        <section className="py-10">
+          <SectionTitle icon={Code2} title="Projects" id="projects" />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {projects.map((p) => (
+              <motion.article key={p.name} {...fadeUp} className="flex flex-col rounded-2xl bg-white shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow">
+                <h3 className="font-semibold text-gray-900">{p.name}</h3>
+                {p.metric && <p className="mt-1 text-sm font-semibold text-emerald-700">{p.metric}</p>}
+                <p className="mt-2 text-sm text-gray-700 leading-relaxed flex-1">{p.text}</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
+                {p.demo && (
+                  <a href={p.demo} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:underline">
+                    Live demo <ExternalLink className="w-3.5 h-3.5" aria-hidden />
+                  </a>
+                )}
+              </motion.article>
+            ))}
+          </div>
+        </section>
+
+        {/* Skills + Education */}
+        <section className="py-10 grid md:grid-cols-2 gap-8">
+          <div>
+            <SectionTitle icon={Code2} title="Skills" id="skills" />
+            <div className="space-y-4">
+              {skills.map((g) => (
+                <div key={g.group}>
+                  <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">{g.group}</h3>
+                  <div className="flex flex-wrap gap-1.5">{g.items.map((s) => <Tag key={s}>{s}</Tag>)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <SectionTitle icon={GraduationCap} title="Education" id="education" />
+            <div className="space-y-4">
+              {education.map((e) => (
+                <div key={e.school} className="rounded-2xl bg-white shadow-sm border border-gray-100 p-5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <h3 className="font-semibold">{e.degree}</h3>
+                    <span className="text-sm text-gray-500">{e.dates}</span>
+                  </div>
+                  <p className="text-sm text-emerald-700 font-medium">{e.school}</p>
+                  {e.detail && <p className="mt-1 text-sm text-gray-600">{e.detail}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section className="py-12">
+          <div id="contact" className="scroll-mt-24 rounded-3xl bg-gradient-to-br from-emerald-600 to-teal-600 p-8 sm:p-10 text-white text-center">
+            <h2 className="text-2xl sm:text-3xl font-bold">Let&apos;s talk</h2>
+            <p className="mt-2 text-emerald-50">{hero.availability}.</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <a href={`mailto:${links.email}`} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-50">
+                <Mail className="w-4 h-4" aria-hidden /> {links.email}
+              </a>
+              <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-white/60 px-4 py-2.5 text-sm font-semibold hover:bg-white/10">
+                <Linkedin className="w-4 h-4" aria-hidden /> LinkedIn
+              </a>
+              <a href={links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-white/60 px-4 py-2.5 text-sm font-semibold hover:bg-white/10">
+                <Github className="w-4 h-4" aria-hidden /> GitHub
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="py-8 text-center text-sm text-gray-500">© 2026 Vivek Chenganassery</footer>
+
+      {/* Floating AI assistant button */}
+      <Link
+        href="/chatbot"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg hover:bg-emerald-700"
+        aria-label="Ask my AI assistant"
+      >
+        <Sparkles className="w-4 h-4" aria-hidden /> <span className="hidden sm:inline">Ask my AI</span>
+      </Link>
     </div>
   );
 }
