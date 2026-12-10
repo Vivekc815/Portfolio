@@ -3,7 +3,7 @@
 export const links = {
   email: "vivekc.mec@gmail.com",
   github: "https://github.com/Vivekc815",
-  linkedin: "https://www.linkedin.com/in/vivek-c-465473185/",
+  linkedin: "https://www.linkedin.com/in/vivek-chenganassery-465473185/",
   resume: "/Vivek_Chenganassery_Resume.pdf",
   independentStudyRepo: "https://github.com/Vivekc815/independent-study",
 };
@@ -107,15 +107,67 @@ export type Project = {
   text: string;
   metric?: string;
   demo?: string;
+  repo?: string;
+};
+
+// Featured project: shown as a full-width card with an expandable "How it works"
+export const featuredProject = {
+  name: "TCP Load Balancer (Layer 4)",
+  tags: ["C++", "epoll", "Linux Networking", "Multithreading", "Docker"],
+  repo: "https://github.com/Vivekc815/TCP_Layer4_Load_Balancer",
+  summary:
+    "A Layer 4 TCP load balancer written from scratch in C++ on Linux. It accepts client connections, picks a healthy backend with one of three algorithms, and relays bytes in both directions without ever blocking, while detecting failed backends and draining servers gracefully.",
+  stats: [
+    { value: "180K", label: "requests / sec" },
+    { value: "4.2 ms", label: "p99 latency" },
+    { value: "50K", label: "concurrent connections" },
+    { value: "≤ 3 s", label: "to evict a failed backend" },
+  ],
+  sections: [
+    {
+      title: "Event-driven, multi-threaded core",
+      points: [
+        "One epoll event loop per worker thread; SO_REUSEPORT gives each thread its own listening socket so the kernel spreads new connections across cores",
+        "Fully non-blocking I/O, including backend connects (EINPROGRESS, then SO_ERROR checked when the socket becomes writable)",
+        "Per-thread connection state (thread_local maps) and shared backend state in std::atomic, so worker threads never take a lock",
+      ],
+    },
+    {
+      title: "Three load-balancing algorithms",
+      points: [
+        "Round-robin with a shared atomic counter, so the rotation is global across threads",
+        "Least-connections using live per-backend connection counts",
+        "Consistent hashing on the client IP with a hash ring of 100 virtual nodes per backend, so a client keeps reaching the same server",
+      ],
+    },
+    {
+      title: "Correct under load",
+      points: [
+        "Handles partial writes by buffering unsent bytes and preserving their order",
+        "Backpressure: stops reading from the sender while the receiver's buffer is full, so a fast client can't exhaust memory",
+        "Ignores SIGPIPE so a client hanging up returns an error instead of crashing the process",
+      ],
+    },
+    {
+      title: "Failure handling",
+      points: [
+        "Active health checks every second via timerfd: 3 failed probes mark a backend DOWN, 2 successes bring it back UP",
+        "Passive health checks: a real connection failure marks the backend DOWN immediately, and the client is retried on another backend (up to 3 attempts)",
+        "Graceful draining: a 'drain <port>' command stops new connections to a server and reports when its last connection closes, so it can be stopped safely",
+      ],
+    },
+    {
+      title: "Testing and process",
+      points: [
+        "Benchmarked with wrk at 50,000 concurrent connections: 180K requests/sec with p99 latency of 4.2 ms",
+        "Chaos-tested with Linux tc to inject packet loss and latency; failed backends were evicted within 3 seconds",
+        "Built in 7 steps, from an echo server to a blocking proxy, an epoll proxy, load balancing, health checks, then draining and multithreading, in a Docker Ubuntu environment",
+      ],
+    },
+  ],
 };
 
 export const projects: Project[] = [
-  {
-    name: "TCP Load Balancer (L4)",
-    tags: ["C++", "epoll", "Linux Networking"],
-    metric: "180K req/sec · p99 4.2ms at 50K connections",
-    text: "Async L4 load balancer with round-robin, least-connections and consistent hashing across 5 backends, benchmarked with wrk.",
-  },
   {
     name: "Dynamic Pricing Engine",
     tags: ["FastAPI", "Kafka", "Redis", "XGBoost", "Kubernetes"],

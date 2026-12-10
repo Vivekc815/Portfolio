@@ -5,11 +5,11 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Github, Linkedin, FileText, Mail, Sparkles, ArrowRight, ExternalLink,
-  Briefcase, FlaskConical, Code2, GraduationCap, Send, Menu, X,
+  Briefcase, FlaskConical, Code2, GraduationCap, Send, Menu, X, ChevronDown, Star,
 } from "lucide-react";
 import {
   links, hero, experience, independentStudy, volunteerResearch,
-  projects, skills, education, type Role,
+  projects, featuredProject, skills, education, type Role,
 } from "./data/profile";
 
 const nav = [
@@ -200,6 +200,46 @@ export default function Home() {
         {/* Projects */}
         <section className="py-10">
           <SectionTitle icon={Code2} title="Projects" id="projects" />
+
+          {/* Featured project */}
+          <motion.article {...fadeUp} className="mb-4 rounded-2xl bg-white shadow-sm border-2 border-emerald-300 p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900">{featuredProject.name}</h3>
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+                <Star className="w-3 h-3" aria-hidden /> Featured
+              </span>
+            </div>
+            <p className="mt-2 text-sm sm:text-base text-gray-700 leading-relaxed">{featuredProject.summary}</p>
+            <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+              {featuredProject.stats.map((st) => (
+                <div key={st.label} className="rounded-xl bg-emerald-50 border border-emerald-100 p-3 text-center">
+                  <div className="text-lg sm:text-xl font-extrabold text-emerald-700">{st.value}</div>
+                  <div className="text-xs text-gray-600">{st.label}</div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-1.5">{featuredProject.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
+            <details className="group mt-4 rounded-xl border border-gray-100 bg-gray-50/60">
+              <summary className="cursor-pointer list-none flex items-center justify-between px-4 py-3 text-sm font-semibold text-emerald-800">
+                How it works
+                <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" aria-hidden />
+              </summary>
+              <div className="px-4 pb-4 grid md:grid-cols-2 gap-x-6 gap-y-4">
+                {featuredProject.sections.map((sec) => (
+                  <div key={sec.title}>
+                    <h4 className="text-sm font-semibold text-gray-900">{sec.title}</h4>
+                    <ul className="mt-1.5 list-disc pl-5 space-y-1 text-sm text-gray-700">
+                      {sec.points.map((pt) => <li key={pt}>{pt}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </details>
+            <a href={featuredProject.repo} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:underline">
+              <Github className="w-4 h-4" aria-hidden /> View source on GitHub
+            </a>
+          </motion.article>
+
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {projects.map((p) => (
               <motion.article key={p.name} {...fadeUp} className="flex flex-col rounded-2xl bg-white shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow">
